@@ -204,7 +204,7 @@ export const ToastContainer: React.FC<{
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg text-slate-900 dark:text-slate-100"
+            className="pointer-events-auto flex items-start gap-3 p-3.5 bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#244068] rounded-lg shadow-lg text-[#0c2340] dark:text-slate-100"
           >
             {icon}
             <div className="flex-1 min-w-0">

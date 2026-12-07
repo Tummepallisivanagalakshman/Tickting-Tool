@@ -53,17 +53,17 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0c2340] dark:text-slate-100">
             Escalations Center
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-[#526d8e] dark:text-[#93b4d8] mt-1">
             Active manual and threshold-triggered escalations requiring Team Lead or Manager
             intervention.
           </p>
         </div>
 
         {/* Level Filter Segmented Control */}
-        <div className="inline-flex items-center p-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-xs self-start">
+        <div className="inline-flex items-center p-1 rounded-md bg-[#dce7f4] dark:bg-[#09182e] border border-[#cbd9ea] dark:border-[#183052] text-xs self-start">
           {(
             [
               { id: 'ALL', label: `All (${managerCount + teamLeadCount})` },
@@ -77,8 +77,8 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
               onClick={() => setLevelFilter(tab.id)}
               className={`px-3 py-1.5 rounded font-medium whitespace-nowrap transition-colors ${
                 levelFilter === tab.id
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  ? 'bg-[#0c2340] dark:bg-[#0284c7] text-white shadow-xs'
+                  : 'text-[#314a68] dark:text-[#93b4d8] hover:text-[#0c2340] dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -89,9 +89,9 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
 
       {/* Escalation Summary Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-medium text-[#526d8e] dark:text-[#93b4d8]">
               Manager Escalations (Critical / 7+ Rejections)
             </p>
             <p className="text-2xl font-display font-bold font-mono tabular-nums text-red-700 dark:text-red-400 mt-1">
@@ -101,9 +101,9 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
           <AlertOctagon className="w-6 h-6 text-red-600 dark:text-red-400" />
         </div>
 
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-medium text-[#526d8e] dark:text-[#93b4d8]">
               Team Lead Flags & Escalations (5+ Rejections)
             </p>
             <p className="text-2xl font-display font-bold font-mono tabular-nums text-amber-700 dark:text-amber-400 mt-1">
@@ -115,18 +115,18 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
       </div>
 
       {/* Escalated Tickets Table */}
-      <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
         {escalatedTickets.length === 0 ? (
           <div className="py-12 px-6 text-center">
-            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <p className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
               No active escalations in this category
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-1">
               Tickets escalated manually or auto-triggered at 5 or 7 rejections appear here.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-200 dark:divide-slate-800">
+          <div className="divide-y divide-[#e4edf7] dark:divide-[#183052]">
             {escalatedTickets.map((ticket) => {
               const agent = ticket.assignedAgentId ? empMap.get(ticket.assignedAgentId) : null;
               const activeRej = getActiveRejections(ticket.rejections).length;
@@ -135,26 +135,26 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
               return (
                 <div
                   key={ticket.id}
-                  className="p-5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                  className="p-5 hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]/70 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() => openTicketDetail(ticket.id)}
-                        className="font-mono font-semibold text-blue-700 dark:text-blue-400 hover:underline"
+                        className="font-mono font-semibold text-[#0369a1] dark:text-sky-400 hover:underline"
                       >
                         {ticket.id}
                       </button>
-                      <span className="text-slate-400">·</span>
+                      <span className="text-[#8ba2be]">·</span>
                       <EscalationIndicator level={ticket.escalationLevel} />
-                      <span className="text-slate-400">·</span>
+                      <span className="text-[#8ba2be]">·</span>
                       <PriorityIndicator priority={ticket.priority} />
-                      <span className="text-slate-400">·</span>
+                      <span className="text-[#8ba2be]">·</span>
                       <TicketStatusIndicator status={ticket.status} />
                       {overdue && (
                         <>
-                          <span className="text-slate-400">·</span>
+                          <span className="text-[#8ba2be]">·</span>
                           <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400 font-medium">
                             <Clock className="w-3 h-3" />
                             Overdue
@@ -166,18 +166,18 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => openTicketDetail(ticket.id)}
-                      className="block text-left text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                      className="block text-left text-base font-semibold text-[#0c2340] dark:text-slate-100 hover:text-[#0369a1] dark:hover:text-sky-400 transition-colors"
                     >
                       {ticket.title}
                     </button>
 
                     {ticket.escalationReason && (
-                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                      <p className="text-xs text-[#314a68] dark:text-slate-300">
                         {ticket.escalationReason}
                       </p>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 pt-0.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#526d8e] dark:text-[#93b4d8] pt-0.5">
                       <span>{ticket.department}</span>
                       <span>·</span>
                       <span>Owner: {agent?.name ?? 'Unassigned'}</span>
@@ -200,7 +200,7 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onReassignTicket(ticket)}
-                      className="h-8 px-3 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
+                      className="h-8 px-3 rounded-md border border-[#c5d6e9] dark:border-[#244068] hover:bg-[#eff5fc] dark:hover:bg-[#132b4f] text-xs font-medium text-[#0c2340] dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <UserPlus className="w-3.5 h-3.5" />
                       Reassign
@@ -217,7 +217,7 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => openTicketDetail(ticket.id)}
-                      className="h-8 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap"
+                      className="h-8 px-3 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white text-xs font-semibold whitespace-nowrap transition-colors"
                     >
                       Inspect
                     </button>

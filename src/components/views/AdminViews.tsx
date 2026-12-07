@@ -96,8 +96,8 @@ export const ReportsAnalyticsView: React.FC = () => {
   }, [state.tickets]);
 
   const isDark = state.theme === 'dark';
-  const gridStroke = isDark ? '#1e293b' : '#e2e8f0';
-  const axisColor = isDark ? '#94a3b8' : '#64748b';
+  const gridStroke = isDark ? '#183052' : '#d8e3f0';
+  const axisColor = isDark ? '#93b4d8' : '#526d8e';
 
   const handleExportCsv = () => {
     exportTicketsToCsv(state.tickets, state.employees);
@@ -112,10 +112,10 @@ export const ReportsAnalyticsView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0c2340] dark:text-slate-100">
             Reports & Operational Analytics
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-[#526d8e] dark:text-[#93b4d8] mt-1">
             Live department throughput, status breakdown, agent workload velocity, and rejection
             insights derived directly from prototype state.
           </p>
@@ -124,7 +124,7 @@ export const ReportsAnalyticsView: React.FC = () => {
         <button
           type="button"
           onClick={handleExportCsv}
-          className="h-9 px-3.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-auto transition-colors"
+          className="h-9 px-3.5 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-auto transition-colors"
         >
           <Download className="w-3.5 h-3.5" />
           Export CSV Report
@@ -133,27 +133,27 @@ export const ReportsAnalyticsView: React.FC = () => {
 
       {/* Top KPI Summary */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Completion Rate</p>
-          <p className="text-2xl font-display font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400 mt-1.5">
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8]">Completion Rate</p>
+          <p className="text-2xl font-display font-bold font-mono tabular-nums text-teal-700 dark:text-teal-400 mt-1.5">
             {resolutionRate}%
           </p>
         </div>
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Active Overdue</p>
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8]">Active Overdue</p>
           <p className="text-2xl font-display font-bold font-mono tabular-nums text-red-700 dark:text-red-400 mt-1.5">
             {state.tickets.filter((t) => isTicketOverdue(t)).length}
           </p>
         </div>
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Active Rejections (14d)</p>
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8]">Active Rejections (14d)</p>
           <p className="text-2xl font-display font-bold font-mono tabular-nums text-amber-700 dark:text-amber-400 mt-1.5">
             {state.tickets.reduce((sum, t) => sum + getActiveRejections(t.rejections).length, 0)}
           </p>
         </div>
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Active Agents</p>
-          <p className="text-2xl font-display font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-1.5">
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8]">Active Agents</p>
+          <p className="text-2xl font-display font-bold font-mono tabular-nums text-[#0c2340] dark:text-slate-100 mt-1.5">
             {state.employees.filter((e) => e.isAgent).length}
           </p>
         </div>
@@ -161,11 +161,11 @@ export const ReportsAnalyticsView: React.FC = () => {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">
+        <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
+          <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100 mb-1">
             Ticket Volume by Department
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mb-4">
             Active vs. Resolved/Closed volume across all seven departments
           </p>
           <div className="h-64 w-full">
@@ -188,26 +188,27 @@ export const ReportsAnalyticsView: React.FC = () => {
                   tickLine={false}
                 />
                 <Tooltip
+                  cursor={{ fill: isDark ? 'rgba(56,189,248,0.08)' : 'rgba(3,105,161,0.05)' }}
                   contentStyle={{
-                    backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                    borderColor: isDark ? '#334155' : '#e2e8f0',
+                    backgroundColor: isDark ? '#0e213d' : '#ffffff',
+                    borderColor: isDark ? '#244068' : '#cbd9ea',
                     borderRadius: '6px',
                     fontSize: '12px',
-                    color: isDark ? '#f1f5f9' : '#0f172a',
+                    color: isDark ? '#f0f7ff' : '#0c2340',
                   }}
                 />
-                <Bar dataKey="active" name="Active" fill="#2563eb" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="resolved" name="Resolved/Closed" fill="#16a34a" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="active" name="Active" fill={isDark ? '#38bdf8' : '#0369a1'} radius={[3, 3, 0, 0]} />
+                <Bar dataKey="resolved" name="Resolved/Closed" fill={isDark ? '#2dd4bf' : '#0d9488'} radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">
+        <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
+          <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100 mb-1">
             Ticket Status Breakdown
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mb-4">
             Current lifecycle distribution across all tracked tickets
           </p>
           <div className="h-64 w-full">
@@ -227,12 +228,13 @@ export const ReportsAnalyticsView: React.FC = () => {
                   tickLine={false}
                 />
                 <Tooltip
+                  cursor={{ fill: isDark ? 'rgba(56,189,248,0.08)' : 'rgba(3,105,161,0.05)' }}
                   contentStyle={{
-                    backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                    borderColor: isDark ? '#334155' : '#e2e8f0',
+                    backgroundColor: isDark ? '#0e213d' : '#ffffff',
+                    borderColor: isDark ? '#244068' : '#cbd9ea',
                     borderRadius: '6px',
                     fontSize: '12px',
-                    color: isDark ? '#f1f5f9' : '#0f172a',
+                    color: isDark ? '#f0f7ff' : '#0c2340',
                   }}
                 />
                 <Bar dataKey="count" name="Tickets" radius={[3, 3, 0, 0]} maxBarSize={36}>
@@ -243,10 +245,14 @@ export const ReportsAnalyticsView: React.FC = () => {
                         entry.status === 'Escalated'
                           ? '#dc2626'
                           : entry.status === 'Resolved'
-                            ? '#16a34a'
+                            ? isDark
+                              ? '#2dd4bf'
+                              : '#0d9488'
                             : entry.status === 'In Progress'
                               ? '#d97706'
-                              : '#2563eb'
+                              : isDark
+                                ? '#38bdf8'
+                                : '#0369a1'
                       }
                     />
                   ))}
@@ -258,16 +264,16 @@ export const ReportsAnalyticsView: React.FC = () => {
       </div>
 
       {/* Agent Performance Table */}
-      <section className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <section className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#e4edf7] dark:border-[#183052]">
+          <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
             Agent Throughput & Rejection Summary
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-[#cbd9ea] dark:border-[#183052] bg-[#f1f6fc] dark:bg-[#09182e] text-xs font-semibold text-[#47607e] dark:text-[#93b4d8]">
                 <th className="py-3 px-4">Agent</th>
                 <th className="py-3 px-4">Department</th>
                 <th className="py-3 px-4 text-right">Active Assigned</th>
@@ -276,25 +282,25 @@ export const ReportsAnalyticsView: React.FC = () => {
                 <th className="py-3 px-4 text-right">Rejections Logged</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            <tbody className="divide-y divide-[#e4edf7] dark:divide-[#183052] text-sm">
               {agentStats.map(({ emp, assignedActive, resolved, rejectionsSubmitted }) => (
-                <tr key={emp.id}>
-                  <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
+                <tr key={emp.id} className="hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]/70 transition-colors">
+                  <td className="py-3 px-4 font-medium text-[#0c2340] dark:text-slate-100">
                     {emp.name}
                   </td>
-                  <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-400">
+                  <td className="py-3 px-4 text-xs text-[#526d8e] dark:text-[#93b4d8]">
                     {emp.department} · {emp.team}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-900 dark:text-slate-100">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-[#0c2340] dark:text-slate-100">
                     {assignedActive}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-500">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-[#526d8e] dark:text-[#93b4d8]">
                     {emp.maxWorkload}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs font-semibold text-teal-700 dark:text-teal-400">
                     {resolved}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-[#314a68] dark:text-slate-300">
                     {rejectionsSubmitted}
                   </td>
                 </tr>
@@ -337,24 +343,24 @@ export const AuditLogsView: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0c2340] dark:text-slate-100">
           System Audit Logs
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-sm text-[#526d8e] dark:text-[#93b4d8] mt-1">
           Immutable chronological trail recording ticket transitions, assignments, rejections,
           escalations, and employee permission updates.
         </p>
       </div>
 
-      <div className="p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
+      <div className="p-3.5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#6f89a8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search audit action, target ID, actor, or summary..."
-            className="w-full h-9 pl-9 pr-3 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+            className="w-full h-9 pl-9 pr-3 text-sm rounded-md bg-[#eff5fc] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
           />
         </div>
 
@@ -362,7 +368,7 @@ export const AuditLogsView: React.FC = () => {
           aria-label="Filter by audit category"
           value={category}
           onChange={(e) => setCategory(e.target.value as 'ALL' | AuditLogEntry['category'])}
-          className="h-9 px-2.5 text-xs font-medium rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+          className="h-9 px-2.5 text-xs font-medium rounded-md bg-[#eff5fc] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-200 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
         >
           <option value="ALL">All Categories</option>
           <option value="Ticket">Ticket</option>
@@ -374,11 +380,11 @@ export const AuditLogsView: React.FC = () => {
         </select>
       </div>
 
-      <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-[#cbd9ea] dark:border-[#183052] bg-[#f1f6fc] dark:bg-[#09182e] text-xs font-semibold text-[#47607e] dark:text-[#93b4d8]">
                 <th className="py-3 px-4 whitespace-nowrap">Timestamp</th>
                 <th className="py-3 px-4 whitespace-nowrap">Category</th>
                 <th className="py-3 px-4 whitespace-nowrap">Actor</th>
@@ -387,22 +393,22 @@ export const AuditLogsView: React.FC = () => {
                 <th className="py-3 px-4">Summary</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+            <tbody className="divide-y divide-[#e4edf7] dark:divide-[#183052] text-xs">
               {filteredLogs.map((log) => {
                 const actor = empMap.get(log.actorId);
                 const isTicketTarget = log.targetId.startsWith('MRD-');
                 return (
-                  <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                    <td className="py-3 px-4 font-mono tabular-nums text-slate-500 whitespace-nowrap">
+                  <tr key={log.id} className="hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]/70 transition-colors">
+                    <td className="py-3 px-4 font-mono tabular-nums text-[#526d8e] dark:text-[#93b4d8] whitespace-nowrap">
                       {formatDateTime(log.timestamp)}
                     </td>
-                    <td className="py-3 px-4 font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                    <td className="py-3 px-4 font-medium text-[#314a68] dark:text-slate-300 whitespace-nowrap">
                       {log.category}
                     </td>
-                    <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                    <td className="py-3 px-4 font-medium text-[#0c2340] dark:text-slate-100 whitespace-nowrap">
                       {actor?.name ?? 'System'}
                     </td>
-                    <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                    <td className="py-3 px-4 font-semibold text-[#0c2340] dark:text-slate-200 whitespace-nowrap">
                       {log.action}
                     </td>
                     <td className="py-3 px-4 font-mono whitespace-nowrap">
@@ -410,15 +416,15 @@ export const AuditLogsView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openTicketDetail(log.targetId)}
-                          className="text-blue-700 dark:text-blue-400 font-semibold hover:underline"
+                          className="text-[#0369a1] dark:text-sky-400 font-semibold hover:underline"
                         >
                           {log.targetId}
                         </button>
                       ) : (
-                        <span className="text-slate-600 dark:text-slate-400">{log.targetId}</span>
+                        <span className="text-[#526d8e] dark:text-[#93b4d8]">{log.targetId}</span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{log.summary}</td>
+                    <td className="py-3 px-4 text-[#526d8e] dark:text-[#93b4d8]">{log.summary}</td>
                   </tr>
                 );
               })}
@@ -437,23 +443,23 @@ export const SettingsView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0c2340] dark:text-slate-100">
           Settings & Prototype Controls
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-sm text-[#526d8e] dark:text-[#93b4d8] mt-1">
           Manage appearance preferences, inspect active escalation rules, and reset local prototype
           data.
         </p>
       </div>
 
       {/* Appearance */}
-      <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+      <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-4">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
             Interface Theme
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Choose between clean Light Mode and high-contrast Dark Mode.
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-0.5">
+            Switch between Arctic Ice Light Mode and Midnight Navy Dark Mode.
           </p>
         </div>
 
@@ -463,15 +469,15 @@ export const SettingsView: React.FC = () => {
             onClick={() => setTheme('light')}
             className={`p-3.5 rounded-md border text-left flex items-center gap-3 transition-colors ${
               state.theme === 'light'
-                ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40'
-                : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'border-[#0369a1] bg-[#ebf4fd] dark:bg-sky-950/50'
+                : 'border-[#c5d6e9] dark:border-[#244068] hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]'
             }`}
           >
-            <Sun className="w-4 h-4 text-blue-600 shrink-0" />
+            <Sun className="w-4 h-4 text-[#0369a1] shrink-0" />
             <div>
-              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Light Theme</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Crisp white & slate daylight workspace
+              <p className="text-xs font-semibold text-[#0c2340] dark:text-slate-100">Light Theme</p>
+              <p className="text-[11px] text-[#526d8e] dark:text-[#93b4d8]">
+                Arctic ice & ocean cerulean daylight workspace
               </p>
             </div>
           </button>
@@ -481,15 +487,15 @@ export const SettingsView: React.FC = () => {
             onClick={() => setTheme('dark')}
             className={`p-3.5 rounded-md border text-left flex items-center gap-3 transition-colors ${
               state.theme === 'dark'
-                ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40'
-                : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'border-sky-400 bg-[#ebf4fd] dark:bg-sky-950/60'
+                : 'border-[#c5d6e9] dark:border-[#244068] hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]'
             }`}
           >
-            <Moon className="w-4 h-4 text-blue-500 shrink-0" />
+            <Moon className="w-4 h-4 text-sky-400 shrink-0" />
             <div>
-              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Dark Theme</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Deep slate low-glare console
+              <p className="text-xs font-semibold text-[#0c2340] dark:text-slate-100">Dark Theme</p>
+              <p className="text-[11px] text-[#526d8e] dark:text-[#93b4d8]">
+                Midnight navy console with sky-azure accents
               </p>
             </div>
           </button>
@@ -497,25 +503,25 @@ export const SettingsView: React.FC = () => {
       </section>
 
       {/* Active Governance Rules */}
-      <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-3">
+        <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
           Configured Escalation & Rejection Rules
         </h2>
-        <dl className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <dl className="divide-y divide-[#e4edf7] dark:divide-[#183052] text-xs">
           <div className="py-2.5 flex items-center justify-between gap-4">
-            <dt className="text-slate-600 dark:text-slate-400">Account Model</dt>
-            <dd className="font-medium text-slate-900 dark:text-slate-100">
+            <dt className="text-[#526d8e] dark:text-[#93b4d8]">Account Model</dt>
+            <dd className="font-medium text-[#0c2340] dark:text-slate-100">
               Unified single employee account with toggleable Agent permission flag
             </dd>
           </div>
           <div className="py-2.5 flex items-center justify-between gap-4">
-            <dt className="text-slate-600 dark:text-slate-400">Team Lead Auto-Flag Threshold</dt>
+            <dt className="text-[#526d8e] dark:text-[#93b4d8]">Team Lead Auto-Flag Threshold</dt>
             <dd className="font-mono font-semibold text-amber-700 dark:text-amber-400">
               {TEAM_LEAD_REJECTION_FLAG_THRESHOLD} active rejections
             </dd>
           </div>
           <div className="py-2.5 flex items-center justify-between gap-4">
-            <dt className="text-slate-600 dark:text-slate-400">
+            <dt className="text-[#526d8e] dark:text-[#93b4d8]">
               Manager Auto-Escalation Threshold
             </dt>
             <dd className="font-mono font-semibold text-red-700 dark:text-red-400">
@@ -523,8 +529,8 @@ export const SettingsView: React.FC = () => {
             </dd>
           </div>
           <div className="py-2.5 flex items-center justify-between gap-4">
-            <dt className="text-slate-600 dark:text-slate-400">Active Counter Reset Window</dt>
-            <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+            <dt className="text-[#526d8e] dark:text-[#93b4d8]">Active Counter Reset Window</dt>
+            <dd className="font-mono font-semibold text-[#0c2340] dark:text-slate-100">
               14 days (historical records permanently preserved)
             </dd>
           </div>
@@ -532,14 +538,14 @@ export const SettingsView: React.FC = () => {
       </section>
 
       {/* Prototype Limitations & Future Production Boundary */}
-      <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-3">
         <div className="flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+          <Info className="w-4 h-4 text-[#0369a1] dark:text-sky-400 shrink-0 mt-0.5" />
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
               Frontend Prototype Scope & Future Production Integrations
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+            <p className="text-xs text-[#314a68] dark:text-slate-300 mt-1 leading-relaxed">
               Meridian Desk is currently running as an interactive frontend prototype backed by
               mock data and browser <span className="font-mono">localStorage</span> persistence.
               The following production capabilities are intentionally separated for backend
@@ -547,7 +553,7 @@ export const SettingsView: React.FC = () => {
             </p>
           </div>
         </div>
-        <ul className="pl-6 list-disc text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+        <ul className="pl-6 list-disc text-xs text-[#526d8e] dark:text-[#93b4d8] space-y-1.5">
           <li>Real corporate SSO / OAuth authentication and server-enforced RBAC sessions</li>
           <li>Server-side relational database persistence and multi-user live sync</li>
           <li>Outbound email delivery and WhatsApp / chat alert integrations</li>
@@ -556,13 +562,13 @@ export const SettingsView: React.FC = () => {
       </section>
 
       {/* Reset Demo Data */}
-      <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-3">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
               Reset Local Demo Dataset
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-0.5">
               Clears locally persisted edits and restores all 18 sample tickets, 14 employees,
               rejection test scenarios, and audit logs.
             </p>
@@ -586,7 +592,7 @@ export const SettingsView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setConfirmingReset(false)}
-                className="h-8 px-3 rounded-md border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="h-8 px-3 rounded-md border border-[#c5d6e9] dark:border-[#244068] text-xs font-medium text-[#314a68] dark:text-slate-300 hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]"
               >
                 Cancel
               </button>

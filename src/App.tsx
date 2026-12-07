@@ -142,7 +142,7 @@ const MeridianDeskShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex bg-[#e9f0f8] dark:bg-[#06101f] text-[#0c2340] dark:text-slate-100">
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}

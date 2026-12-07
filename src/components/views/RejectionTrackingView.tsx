@@ -90,10 +90,10 @@ export const RejectionTrackingView: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0c2340] dark:text-slate-100">
           Rejection Tracking & Threshold Governance
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-sm text-[#526d8e] dark:text-[#93b4d8] mt-1">
           Tracks mandatory agent rejection reasons per ticket with automated 5-rejection Team Lead
           flags, 7-rejection Manager escalations, and a rolling 14-day active counter reset that
           preserves full historical records.
@@ -102,50 +102,50 @@ export const RejectionTrackingView: React.FC = () => {
 
       {/* Policy Threshold Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-amber-700 dark:text-amber-400">
               Team Lead Flag Threshold
             </span>
             <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           </div>
-          <p className="text-xl font-display font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-1.5">
+          <p className="text-xl font-display font-bold font-mono tabular-nums text-[#0c2340] dark:text-slate-100 mt-1.5">
             {TEAM_LEAD_REJECTION_FLAG_THRESHOLD} active rejections
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-1">
             Currently flagged: <span className="font-mono font-semibold">{metrics.flagged}</span>{' '}
             ticket{metrics.flagged === 1 ? '' : 's'}
           </p>
         </div>
 
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-red-700 dark:text-red-400">
               Manager Auto-Escalation
             </span>
             <AlertOctagon className="w-4 h-4 text-red-600 dark:text-red-400" />
           </div>
-          <p className="text-xl font-display font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-1.5">
+          <p className="text-xl font-display font-bold font-mono tabular-nums text-[#0c2340] dark:text-slate-100 mt-1.5">
             {MANAGER_REJECTION_ESCALATION_THRESHOLD} active rejections
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-1">
             Escalated to Manager:{' '}
             <span className="font-mono font-semibold">{metrics.managerEscalated}</span> ticket
             {metrics.managerEscalated === 1 ? '' : 's'}
           </p>
         </div>
 
-        <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-blue-700 dark:text-blue-400">
+            <span className="text-xs font-semibold text-[#0369a1] dark:text-sky-400">
               14-Day Rolling Window
             </span>
-            <History className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <History className="w-4 h-4 text-[#0369a1] dark:text-sky-400" />
           </div>
-          <p className="text-xl font-display font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-1.5">
+          <p className="text-xl font-display font-bold font-mono tabular-nums text-[#0c2340] dark:text-slate-100 mt-1.5">
             14-day active reset
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-1">
             Archived historical entries preserved:{' '}
             <span className="font-mono font-semibold">{metrics.archivedEvents}</span>
           </p>
@@ -153,18 +153,18 @@ export const RejectionTrackingView: React.FC = () => {
       </div>
 
       {/* Per-Ticket Rejection Counter Table */}
-      <section className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#e4edf7] dark:border-[#183052] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
               Rejection Count Per Ticket
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-0.5">
               Compare active 14-day counts against preserved all-time historical totals
             </p>
           </div>
 
-          <div className="inline-flex items-center p-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs self-start">
+          <div className="inline-flex items-center p-1 rounded-md bg-[#dce7f4] dark:bg-[#09182e] border border-[#cbd9ea] dark:border-[#183052] text-xs self-start">
             {(
               [
                 { id: 'all', label: 'All' },
@@ -179,8 +179,8 @@ export const RejectionTrackingView: React.FC = () => {
                 onClick={() => setFilterMode(tab.id)}
                 className={`px-2.5 py-1 rounded font-medium whitespace-nowrap transition-colors ${
                   filterMode === tab.id
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    ? 'bg-[#0c2340] dark:bg-[#0284c7] text-white shadow-xs'
+                    : 'text-[#314a68] dark:text-[#93b4d8] hover:text-[#0c2340] dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -192,7 +192,7 @@ export const RejectionTrackingView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-[#cbd9ea] dark:border-[#183052] bg-[#f1f6fc] dark:bg-[#09182e] text-xs font-semibold text-[#47607e] dark:text-[#93b4d8]">
                 <th className="py-3 px-4">Ticket</th>
                 <th className="py-3 px-4">Department</th>
                 <th className="py-3 px-4">Status</th>
@@ -203,7 +203,7 @@ export const RejectionTrackingView: React.FC = () => {
                 <th className="py-3 px-4 text-right">Next Window Roll-off</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            <tbody className="divide-y divide-[#e4edf7] dark:divide-[#183052] text-sm">
               {filteredSummaries.map(
                 ({ ticket, activeCount, archivedCount, totalCount, daysUntilReset }) => {
                   const isManager = activeCount >= MANAGER_REJECTION_ESCALATION_THRESHOLD;
@@ -214,17 +214,17 @@ export const RejectionTrackingView: React.FC = () => {
                     <tr
                       key={ticket.id}
                       onClick={() => openTicketDetail(ticket.id)}
-                      className="hover:bg-slate-50/90 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
+                      className="hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]/70 cursor-pointer transition-colors"
                     >
                       <td className="py-3 px-4">
-                        <span className="font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">
+                        <span className="font-mono text-xs font-semibold text-[#0369a1] dark:text-sky-400">
                           {ticket.id}
                         </span>
-                        <p className="text-xs font-medium text-slate-900 dark:text-slate-100 mt-0.5 line-clamp-1 max-w-md">
+                        <p className="text-xs font-medium text-[#0c2340] dark:text-slate-100 mt-0.5 line-clamp-1 max-w-md">
                           {ticket.title}
                         </p>
                       </td>
-                      <td className="py-3 px-4 text-xs text-slate-700 dark:text-slate-300">
+                      <td className="py-3 px-4 text-xs text-[#314a68] dark:text-slate-300">
                         {ticket.department}
                       </td>
                       <td className="py-3 px-4">
@@ -237,16 +237,16 @@ export const RejectionTrackingView: React.FC = () => {
                               ? 'text-red-700 dark:text-red-400'
                               : isTeamLead
                                 ? 'text-amber-700 dark:text-amber-400'
-                                : 'text-slate-900 dark:text-slate-100'
+                                : 'text-[#0c2340] dark:text-slate-100'
                           }
                         >
                           {activeCount}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-500">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-[#526d8e] dark:text-[#93b4d8]">
                         {archivedCount}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-xs font-medium text-slate-800 dark:text-slate-200">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-xs font-medium text-[#0c2340] dark:text-slate-200">
                         {totalCount}
                       </td>
                       <td className="py-3 px-4 text-xs whitespace-nowrap">
@@ -265,12 +265,12 @@ export const RejectionTrackingView: React.FC = () => {
                             1 away from Team Lead flag
                           </span>
                         ) : (
-                          <span className="text-slate-500 dark:text-slate-400">
+                          <span className="text-[#526d8e] dark:text-[#93b4d8]">
                             Below threshold
                           </span>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-500">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-[#526d8e] dark:text-[#93b4d8]">
                         {daysUntilReset !== null ? `in ${daysUntilReset}d` : 'Reset complete'}
                       </td>
                     </tr>
@@ -283,47 +283,47 @@ export const RejectionTrackingView: React.FC = () => {
       </section>
 
       {/* Complete Historical Rejection Ledger */}
-      <section className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <section className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#e4edf7] dark:border-[#183052] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <RotateCcw className="w-4 h-4 text-slate-400" />
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <RotateCcw className="w-4 h-4 text-[#6f89a8]" />
+            <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
               Complete Rejection History Log ({allRejectionEvents.length})
             </h2>
           </div>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-[#526d8e] dark:text-[#93b4d8]">
             Historical records preserved permanently after 14-day active reset
           </span>
         </div>
 
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+        <ul className="divide-y divide-[#e4edf7] dark:divide-[#183052]">
           {allRejectionEvents.map((event) => {
             const agent = empMap.get(event.agentId);
             return (
               <li
                 key={event.id}
-                className="px-5 py-3.5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                className="px-5 py-3.5 hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]/70 transition-colors"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => openTicketDetail(event.ticketId)}
-                      className="font-mono font-semibold text-blue-700 dark:text-blue-400 hover:underline"
+                      className="font-mono font-semibold text-[#0369a1] dark:text-sky-400 hover:underline"
                     >
                       {event.ticketId}
                     </button>
-                    <span className="text-slate-400">·</span>
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    <span className="text-[#8ba2be]">·</span>
+                    <span className="font-semibold text-[#0c2340] dark:text-slate-100">
                       {agent?.name ?? 'Unknown Agent'}
                     </span>
-                    <span className="text-slate-400">·</span>
-                    <span className="text-slate-500 dark:text-slate-400">{event.department}</span>
-                    <span className="text-slate-400">·</span>
+                    <span className="text-[#8ba2be]">·</span>
+                    <span className="text-[#526d8e] dark:text-[#93b4d8]">{event.department}</span>
+                    <span className="text-[#8ba2be]">·</span>
                     <span
                       className={
                         event.isArchived
-                          ? 'text-slate-400 inline-flex items-center gap-1'
+                          ? 'text-[#6f89a8] inline-flex items-center gap-1'
                           : 'text-amber-700 dark:text-amber-400 font-medium inline-flex items-center gap-1'
                       }
                     >
@@ -331,11 +331,11 @@ export const RejectionTrackingView: React.FC = () => {
                       {event.isArchived ? 'Archived (>14d)' : 'Active (14d window)'}
                     </span>
                   </div>
-                  <span className="font-mono tabular-nums text-[11px] text-slate-400 shrink-0">
+                  <span className="font-mono tabular-nums text-[11px] text-[#6f89a8] shrink-0">
                     {formatDateTime(event.rejectedAt)}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <p className="mt-1.5 text-xs text-[#314a68] dark:text-slate-300 leading-relaxed">
                   {event.reason}
                 </p>
               </li>

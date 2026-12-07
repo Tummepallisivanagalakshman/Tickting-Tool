@@ -35,11 +35,17 @@ interface DashboardViewProps {
   onOpenCreateTicket: () => void;
 }
 
-const PRIORITY_COLORS: Record<string, string> = {
-  Critical: '#dc2626',
-  High: '#d97706',
-  Medium: '#2563eb',
-  Low: '#64748b',
+const getPriorityColor = (priority: string, isDark: boolean): string => {
+  switch (priority) {
+    case 'Critical':
+      return '#dc2626';
+    case 'High':
+      return '#d97706';
+    case 'Medium':
+      return isDark ? '#38bdf8' : '#0369a1';
+    default:
+      return isDark ? '#64748b' : '#475569';
+  }
 };
 
 export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket }) => {
@@ -160,8 +166,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
   }, [state.tickets]);
 
   const isDark = state.theme === 'dark';
-  const gridStroke = isDark ? '#1e293b' : '#e2e8f0';
-  const axisColor = isDark ? '#94a3b8' : '#64748b';
+  const gridStroke = isDark ? '#183052' : '#d8e3f0';
+  const axisColor = isDark ? '#93b4d8' : '#526d8e';
 
   const targetTicketNav = canRoleAccessNav(state.demoRole, 'all-tickets')
     ? 'all-tickets'
@@ -174,14 +180,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
       label: isRegularEmployee ? 'My Total Tickets' : 'Total Tickets',
       value: metrics.total,
       icon: TicketIcon,
-      accent: 'text-slate-900 dark:text-slate-100',
+      accent: 'text-[#0c2340] dark:text-slate-100',
       onClick: () => navigateTo(targetTicketNav),
     },
     {
       label: 'Open & Queued',
       value: metrics.open,
       icon: Clock,
-      accent: 'text-blue-700 dark:text-blue-400',
+      accent: 'text-[#0369a1] dark:text-sky-400',
       onClick: () => navigateTo(targetTicketNav, { status: 'Open' }),
     },
     {
@@ -195,7 +201,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
       label: 'Resolved & Closed',
       value: metrics.resolved,
       icon: CheckCircle2,
-      accent: 'text-emerald-700 dark:text-emerald-400',
+      accent: 'text-teal-700 dark:text-teal-400',
       onClick: () => navigateTo(targetTicketNav, { status: 'Resolved' }),
     },
     {
@@ -228,11 +234,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0c2340] dark:text-slate-100">
             Operations Dashboard
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Signed in as <span className="font-medium text-slate-800 dark:text-slate-200">{currentUser.name}</span> ·{' '}
+          <p className="text-sm text-[#526d8e] dark:text-slate-400 mt-1">
+            Signed in as <span className="font-medium text-[#0c2340] dark:text-slate-200">{currentUser.name}</span> ·{' '}
             {currentUser.department} · {currentUser.team}
           </p>
         </div>
@@ -242,16 +248,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
             <button
               type="button"
               onClick={() => navigateTo('my-tickets')}
-              className="px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-slate-700 dark:text-slate-300 transition-colors whitespace-nowrap"
+              className="px-3 py-1.5 rounded-md bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] hover:border-[#0369a1] dark:hover:border-sky-400 text-[#314a68] dark:text-slate-300 transition-colors whitespace-nowrap"
             >
-              My Submissions: <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">{mySubmittedActive}</span>
+              My Submissions: <span className="font-mono font-semibold text-[#0c2340] dark:text-slate-100">{mySubmittedActive}</span>
             </button>
             <button
               type="button"
               onClick={() => navigateTo('assigned-tickets')}
-              className="px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-slate-700 dark:text-slate-300 transition-colors whitespace-nowrap"
+              className="px-3 py-1.5 rounded-md bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] hover:border-[#0369a1] dark:hover:border-sky-400 text-[#314a68] dark:text-slate-300 transition-colors whitespace-nowrap"
             >
-              Assigned Queue: <span className="font-mono font-semibold text-blue-700 dark:text-blue-400">{myAssignedActive}</span>
+              Assigned Queue: <span className="font-mono font-semibold text-[#0369a1] dark:text-sky-400">{myAssignedActive}</span>
             </button>
           </div>
         )}
@@ -266,13 +272,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
               key={card.label}
               type="button"
               onClick={card.onClick}
-              className="text-left p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="text-left p-4 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] hover:border-[#0369a1] dark:hover:border-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369a1]"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+                <span className="text-xs font-medium text-[#526d8e] dark:text-slate-400 truncate">
                   {card.label}
                 </span>
-                <Icon className="w-4 h-4 text-slate-400 shrink-0" />
+                <Icon className="w-4 h-4 text-[#6680a1] dark:text-slate-400 shrink-0" />
               </div>
               <p className={`text-2xl font-display font-bold font-mono tabular-nums mt-2.5 ${card.accent}`}>
                 {card.value}
@@ -285,23 +291,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
       {/* Charts Row: Ticket Trends + Priority Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 14-Day Ticket Trends */}
-        <section className="lg:col-span-2 p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <section className="lg:col-span-2 p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
           <div className="flex items-center justify-between gap-4 mb-4">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
                 14-Day Ticket Volume & Resolution Trends
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#526d8e] dark:text-slate-400 mt-0.5">
                 Daily tickets created vs. resolved across internal departments
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400 shrink-0">
+            <div className="flex items-center gap-4 text-xs text-[#314a68] dark:text-slate-400 shrink-0">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#0369a1] dark:bg-sky-400 inline-block" />
                 Created
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-teal-600 dark:bg-teal-400 inline-block" />
                 Resolved
               </span>
             </div>
@@ -325,30 +331,30 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                    borderColor: isDark ? '#334155' : '#e2e8f0',
+                    backgroundColor: isDark ? '#0e213d' : '#ffffff',
+                    borderColor: isDark ? '#244068' : '#cbd9ea',
                     borderRadius: '6px',
                     fontSize: '12px',
-                    color: isDark ? '#f1f5f9' : '#0f172a',
+                    color: isDark ? '#f0f7ff' : '#0c2340',
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="created"
                   name="Created"
-                  stroke="#2563eb"
+                  stroke={isDark ? '#38bdf8' : '#0369a1'}
                   strokeWidth={2}
-                  fill="#2563eb"
-                  fillOpacity={isDark ? 0.16 : 0.08}
+                  fill={isDark ? '#38bdf8' : '#0369a1'}
+                  fillOpacity={isDark ? 0.16 : 0.1}
                 />
                 <Area
                   type="monotone"
                   dataKey="resolved"
                   name="Resolved"
-                  stroke="#16a34a"
+                  stroke={isDark ? '#2dd4bf' : '#0d9488'}
                   strokeWidth={2}
-                  fill="#16a34a"
-                  fillOpacity={isDark ? 0.14 : 0.08}
+                  fill={isDark ? '#2dd4bf' : '#0d9488'}
+                  fillOpacity={isDark ? 0.14 : 0.09}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -356,12 +362,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
         </section>
 
         {/* Priority Distribution */}
-        <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col">
+        <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] flex flex-col">
           <div className="mb-4">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
               Ticket Priority Distribution
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#526d8e] dark:text-slate-400 mt-0.5">
               Breakdown across {relevantTickets.length} tracked tickets
             </p>
           </div>
@@ -383,18 +389,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.04)' }}
+                  cursor={{ fill: isDark ? 'rgba(56,189,248,0.08)' : 'rgba(3,105,161,0.05)' }}
                   contentStyle={{
-                    backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                    borderColor: isDark ? '#334155' : '#e2e8f0',
+                    backgroundColor: isDark ? '#0e213d' : '#ffffff',
+                    borderColor: isDark ? '#244068' : '#cbd9ea',
                     borderRadius: '6px',
                     fontSize: '12px',
-                    color: isDark ? '#f1f5f9' : '#0f172a',
+                    color: isDark ? '#f0f7ff' : '#0c2340',
                   }}
                 />
                 <Bar dataKey="count" name="Tickets" radius={[4, 4, 0, 0]} maxBarSize={36}>
                   {priorityData.map((entry) => (
-                    <Cell key={entry.priority} fill={PRIORITY_COLORS[entry.priority]} />
+                    <Cell key={entry.priority} fill={getPriorityColor(entry.priority, isDark)} />
                   ))}
                 </Bar>
               </BarChart>
@@ -417,13 +423,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
       {/* Bottom Row: Team Workload Snapshot + Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Team Workload Snapshot */}
-        <section className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <section className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#e4edf7] dark:border-[#183052] flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
                 Team Workload Overview
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#526d8e] dark:text-slate-400 mt-0.5">
                 Active ticket load against agent shift capacity
               </p>
             </div>
@@ -431,7 +437,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
               <button
                 type="button"
                 onClick={() => navigateTo('team-workload')}
-                className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 whitespace-nowrap"
+                className="text-xs font-medium text-[#0369a1] dark:text-sky-400 hover:underline flex items-center gap-1 whitespace-nowrap"
               >
                 Full View
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -439,7 +445,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
             )}
           </div>
 
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-[#eef4fb] dark:divide-[#183052]">
             {teamWorkloadList.map(({ emp, active }) => {
               const ratio = emp.maxWorkload > 0 ? Math.min(100, (active / emp.maxWorkload) * 100) : 0;
               const isHigh = ratio >= 80;
@@ -450,24 +456,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                      <p className="text-sm font-medium text-[#0c2340] dark:text-slate-100 truncate">
                         {emp.name}
                       </p>
                       <span className="text-xs text-slate-400">·</span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                      <span className="text-xs text-[#526d8e] dark:text-slate-400 truncate">
                         {emp.team}
                       </span>
                     </div>
                     <div className="mt-1.5 flex items-center gap-3">
-                      <div className="flex-1 max-w-[180px] h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div className="flex-1 max-w-[180px] h-1.5 rounded-full bg-[#dce7f4] dark:bg-[#06101f] overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${
-                            isHigh ? 'bg-amber-600' : 'bg-blue-600'
+                            isHigh ? 'bg-amber-600' : 'bg-[#0369a1] dark:bg-sky-400'
                           }`}
                           style={{ width: `${ratio}%` }}
                         />
                       </div>
-                      <span className="font-mono tabular-nums text-xs text-slate-600 dark:text-slate-400">
+                      <span className="font-mono tabular-nums text-xs text-[#314a68] dark:text-slate-400">
                         {active} / {emp.maxWorkload}
                       </span>
                     </div>
@@ -483,26 +489,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
         </section>
 
         {/* Recent Activity Stream */}
-        <section className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <section className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden flex flex-col">
+          <div className="px-5 py-4 border-b border-[#e4edf7] dark:border-[#183052] flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
                 Recent Ticket Activity
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#526d8e] dark:text-slate-400 mt-0.5">
                 Live updates across submissions, assignments, and escalations
               </p>
             </div>
             <button
               type="button"
               onClick={onOpenCreateTicket}
-              className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-[#0369a1] dark:text-sky-400 hover:underline whitespace-nowrap"
             >
               + New Ticket
             </button>
           </div>
 
-          <ul className="divide-y divide-slate-100 dark:divide-slate-800 flex-1">
+          <ul className="divide-y divide-[#eef4fb] dark:divide-[#183052] flex-1">
             {recentActivity.map((item) => {
               const actor = empMap.get(item.actorId);
               return (
@@ -510,15 +516,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
                   <button
                     type="button"
                     onClick={() => openTicketDetail(item.ticketId)}
-                    className="w-full text-left px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+                    className="w-full text-left px-5 py-3 hover:bg-[#f1f6fc] dark:hover:bg-[#132b4f] transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0 text-xs">
-                        <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 shrink-0">
+                        <span className="font-mono font-semibold text-[#0369a1] dark:text-sky-400 shrink-0">
                           {item.ticketId}
                         </span>
                         <span className="text-slate-400">·</span>
-                        <span className="font-medium text-slate-900 dark:text-slate-100 truncate">
+                        <span className="font-medium text-[#0c2340] dark:text-slate-100 truncate">
                           {item.action}
                         </span>
                       </div>

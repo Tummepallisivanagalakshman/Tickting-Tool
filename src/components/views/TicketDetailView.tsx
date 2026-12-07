@@ -129,14 +129,14 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
           <button
             type="button"
             onClick={closeTicketDetail}
-            className="h-9 px-3 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5 transition-colors shrink-0"
+            className="h-9 px-3 rounded-md bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] hover:bg-[#f1f6fc] dark:hover:bg-[#132b4f] text-xs font-medium text-[#314a68] dark:text-slate-300 inline-flex items-center gap-1.5 transition-colors shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back
           </button>
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <span className="font-mono font-semibold text-blue-700 dark:text-blue-400">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#526d8e] dark:text-slate-400">
+              <span className="font-mono font-semibold text-[#0369a1] dark:text-sky-400">
                 {ticket.id}
               </span>
               <span>·</span>
@@ -154,7 +154,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             <button
               type="button"
               onClick={() => onEditTicket(ticket)}
-              className="h-9 px-3 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="h-9 px-3 rounded-md bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#244068] hover:bg-[#f1f6fc] dark:hover:bg-[#132b4f] text-xs font-medium text-[#0c2340] dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <Edit3 className="w-3.5 h-3.5" />
               Edit
@@ -164,7 +164,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             <button
               type="button"
               onClick={() => claimTicket(ticket.id)}
-              className="h-9 px-3.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="h-9 px-3.5 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <UserCheck className="w-3.5 h-3.5" />
               Claim Ticket
@@ -174,7 +174,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             <button
               type="button"
               onClick={() => acceptTicket(ticket.id)}
-              className="h-9 px-3.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="h-9 px-3.5 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <UserCheck className="w-3.5 h-3.5" />
               Accept Assignment
@@ -184,7 +184,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             <button
               type="button"
               onClick={() => startWorkingTicket(ticket.id)}
-              className="h-9 px-3.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="h-9 px-3.5 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5" />
               Start Working
@@ -194,7 +194,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenWorkflowModal('resolve', ticket)}
-              className="h-9 px-3.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="h-9 px-3.5 rounded-md bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               Resolve
@@ -204,7 +204,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             <button
               type="button"
               onClick={() => closeTicket(ticket.id)}
-              className="h-9 px-3.5 rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="h-9 px-3.5 rounded-md bg-[#0c2340] dark:bg-[#0284c7] text-white hover:bg-[#14355e] dark:hover:bg-[#0ea5e9] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               Close Ticket
@@ -262,31 +262,31 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
         {/* Left 2 Columns: Description, Conversation, Attachments, History */}
         <div className="lg:col-span-2 space-y-6">
           {/* Ticket Information */}
-          <section className="p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 leading-snug">
+          <section className="p-6 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
+            <h1 className="text-xl font-bold text-[#0c2340] dark:text-slate-100 leading-snug">
               {ticket.title}
             </h1>
-            <p className="mt-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+            <p className="mt-3 text-sm text-[#314a68] dark:text-slate-300 leading-relaxed whitespace-pre-line">
               {ticket.description}
             </p>
 
             {ticket.resolutionSummary && (
-              <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <div className="mt-5 pt-4 border-t border-[#e4edf7] dark:border-[#183052]">
+                <p className="text-xs font-semibold text-teal-700 dark:text-teal-400">
                   Resolution Summary
                 </p>
-                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                <p className="mt-1 text-sm text-[#314a68] dark:text-slate-300">
                   {ticket.resolutionSummary}
                 </p>
               </div>
             )}
 
             {ticket.cancellationReason && (
-              <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+              <div className="mt-5 pt-4 border-t border-[#e4edf7] dark:border-[#183052]">
+                <p className="text-xs font-semibold text-[#526d8e] dark:text-slate-400">
                   Cancellation Reason
                 </p>
-                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                <p className="mt-1 text-sm text-[#314a68] dark:text-slate-300">
                   {ticket.cancellationReason}
                 </p>
               </div>
@@ -294,13 +294,13 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
           </section>
 
           {/* Attachments Section */}
-          <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e]">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
                   Attachments ({ticket.attachments.length})
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#526d8e] dark:text-slate-400">
                   Prototype file metadata only — no real file upload server connected
                 </p>
               </div>
@@ -308,7 +308,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenWorkflowModal('attachment', ticket)}
-                  className="px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5 whitespace-nowrap"
+                  className="px-3 py-1.5 rounded-md border border-[#cbd9ea] dark:border-[#244068] hover:bg-[#f1f6fc] dark:hover:bg-[#132b4f] text-xs font-medium text-[#314a68] dark:text-slate-300 inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <Paperclip className="w-3.5 h-3.5" />
                   Add Attachment
@@ -317,11 +317,11 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             </div>
 
             {ticket.attachments.length === 0 ? (
-              <p className="text-xs text-slate-500 dark:text-slate-400 py-2">
+              <p className="text-xs text-[#526d8e] dark:text-slate-400 py-2">
                 No attachments recorded on this ticket.
               </p>
             ) : (
-              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+              <ul className="divide-y divide-[#eef4fb] dark:divide-[#183052]">
                 {ticket.attachments.map((att) => {
                   const uploader = empMap.get(att.uploadedById);
                   return (
@@ -332,15 +332,15 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Paperclip className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-medium text-slate-800 dark:text-slate-200 truncate">
+                          <p className="font-medium text-[#0c2340] dark:text-slate-200 truncate">
                             {att.fileName}
                           </p>
-                          <p className="text-slate-500 dark:text-slate-400">
+                          <p className="text-[#526d8e] dark:text-slate-400">
                             {uploader?.name ?? 'User'} · {formatRelativeTime(att.uploadedAt)}
                           </p>
                         </div>
                       </div>
-                      <span className="font-mono text-slate-500 shrink-0">{att.fileSize}</span>
+                      <span className="font-mono text-[#526d8e] dark:text-slate-400 shrink-0">{att.fileSize}</span>
                     </li>
                   );
                 })}
@@ -349,11 +349,11 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
           </section>
 
           {/* Conversation History */}
-          <section className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <section className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#e4edf7] dark:border-[#183052] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-slate-400" />
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <MessageSquare className="w-4 h-4 text-[#5b7494] dark:text-slate-400" />
+                <h2 className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
                   Conversation History ({visibleComments.length})
                 </h2>
               </div>
@@ -362,9 +362,9 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
               )}
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-[#eef4fb] dark:divide-[#183052]">
               {visibleComments.length === 0 ? (
-                <div className="p-5 text-xs text-slate-500 dark:text-slate-400">
+                <div className="p-5 text-xs text-[#526d8e] dark:text-slate-400">
                   No messages yet. Post a reply or internal update below.
                 </div>
               ) : (
@@ -381,14 +381,14 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="w-6 h-6 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-[11px] flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded bg-[#dce7f4] dark:bg-[#183052] text-[#0c2340] dark:text-slate-100 font-semibold text-[11px] flex items-center justify-center shrink-0">
                             {getEmployeeInitials(author?.name ?? 'US')}
                           </span>
-                          <span className="font-semibold text-slate-900 dark:text-slate-100">
+                          <span className="font-semibold text-[#0c2340] dark:text-slate-100">
                             {author?.name ?? 'Unknown'}
                           </span>
                           <span className="text-slate-400">·</span>
-                          <span className="text-slate-500 dark:text-slate-400">
+                          <span className="text-[#526d8e] dark:text-slate-400">
                             {author ? getRoleLabel(author.role, author.isAgent) : ''}
                           </span>
                           {cmt.isInternal && (
@@ -405,7 +405,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                           {formatDateTime(cmt.createdAt)}
                         </span>
                       </div>
-                      <p className="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                      <p className="mt-2.5 text-sm text-[#314a68] dark:text-slate-300 leading-relaxed whitespace-pre-line">
                         {cmt.content}
                       </p>
                     </div>
@@ -417,17 +417,17 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
             {/* Reply Composer */}
             <form
               onSubmit={handleCommentSubmit}
-              className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-3"
+              className="p-4 border-t border-[#e4edf7] dark:border-[#183052] bg-[#f1f6fc] dark:bg-[#09182e] space-y-3"
             >
               {canPostInternalNotes && (
-                <div className="inline-flex items-center p-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-xs">
+                <div className="inline-flex items-center p-0.5 rounded-md bg-[#dce7f4] dark:bg-[#06101f] border border-[#cbd9ea] dark:border-[#183052] text-xs">
                   <button
                     type="button"
                     onClick={() => setIsInternalNote(false)}
                     className={`px-3 py-1 rounded font-medium transition-colors ${
                       !isInternalNote
-                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-[#0c2340] dark:bg-[#0284c7] text-white shadow-xs'
+                        : 'text-[#314a68] dark:text-slate-400'
                     }`}
                   >
                     Public Reply
@@ -437,8 +437,8 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                     onClick={() => setIsInternalNote(true)}
                     className={`px-3 py-1 rounded font-medium inline-flex items-center gap-1 transition-colors ${
                       isInternalNote
-                        ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-white dark:bg-[#0e213d] text-amber-700 dark:text-amber-400 shadow-xs'
+                        : 'text-[#314a68] dark:text-slate-400'
                     }`}
                   >
                     <Lock className="w-3 h-3" />
@@ -456,13 +456,13 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                     ? 'Write an internal agent/team note (not visible to standard Employee reporters)...'
                     : 'Write a reply visible to the reporter and assigned agents...'
                 }
-                className="w-full p-3 text-sm rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                className="w-full p-3 text-sm rounded-md bg-white dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
               />
               <div className="flex items-center justify-end">
                 <button
                   type="submit"
                   disabled={!commentText.trim()}
-                  className="px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {isInternalNote ? 'Post Internal Update' : 'Send Comment'}
@@ -472,8 +472,8 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
           </section>
 
           {/* Activity Timeline / Status History / Rejection History Tabs */}
-          <section className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-6 overflow-x-auto">
+          <section className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
+            <div className="px-5 pt-3 border-b border-[#e4edf7] dark:border-[#183052] flex items-center gap-6 overflow-x-auto">
               {(
                 [
                   { id: 'activity', label: `Activity Timeline (${ticket.activityLog.length})` },
@@ -487,8 +487,8 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                   onClick={() => setHistoryTab(tab.id)}
                   className={`pb-3 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors ${
                     historyTab === tab.id
-                      ? 'border-blue-600 text-blue-700 dark:text-blue-400'
-                      : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                      ? 'border-[#0369a1] dark:border-sky-400 text-[#0369a1] dark:text-sky-400'
+                      : 'border-transparent text-[#526d8e] hover:text-[#0c2340] dark:hover:text-slate-200'
                   }`}
                 >
                   {tab.label}
@@ -631,8 +631,8 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
         {/* Right Sidebar: Role Actions, Metadata, Reporter, Assignment */}
         <aside className="space-y-5">
           {/* Workflow Actions Card */}
-          <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-            <h2 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-3">
+            <h2 className="text-xs font-semibold text-[#526d8e] dark:text-slate-400">
               Available Role Actions
             </h2>
             <div className="space-y-2">
@@ -640,7 +640,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => acceptTicket(ticket.id)}
-                  className="w-full h-9 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors"
+                  className="w-full h-9 px-3 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-xs font-semibold text-white flex items-center gap-2 transition-colors"
                 >
                   <UserCheck className="w-3.5 h-3.5" />
                   Accept Assignment
@@ -650,7 +650,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => startWorkingTicket(ticket.id)}
-                  className="w-full h-9 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors"
+                  className="w-full h-9 px-3 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-xs font-semibold text-white flex items-center gap-2 transition-colors"
                 >
                   <Play className="w-3.5 h-3.5" />
                   Start Working
@@ -660,7 +660,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenWorkflowModal('resolve', ticket)}
-                  className="w-full h-9 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors"
+                  className="w-full h-9 px-3 rounded-md bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-xs font-semibold text-white flex items-center gap-2 transition-colors"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Mark as Resolved
@@ -670,7 +670,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => closeTicket(ticket.id)}
-                  className="w-full h-9 px-3 rounded-md bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-xs font-semibold text-white dark:text-slate-900 flex items-center gap-2 transition-colors"
+                  className="w-full h-9 px-3 rounded-md bg-[#0c2340] dark:bg-[#0284c7] hover:bg-[#14355e] dark:hover:bg-[#0ea5e9] text-xs font-semibold text-white flex items-center gap-2 transition-colors"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Close Ticket
@@ -680,9 +680,9 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenWorkflowModal('reassign', ticket)}
-                  className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2 transition-colors"
+                  className="w-full h-9 px-3 rounded-md border border-[#cbd9ea] dark:border-[#244068] hover:bg-[#f1f6fc] dark:hover:bg-[#132b4f] text-xs font-medium text-[#0c2340] dark:text-slate-200 flex items-center gap-2 transition-colors"
                 >
-                  <UserPlus className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                  <UserPlus className="w-3.5 h-3.5 text-[#0369a1] dark:text-sky-400" />
                   Reassign Ticket
                 </button>
               )}
@@ -710,7 +710,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenWorkflowModal('cancel', ticket)}
-                  className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-700 dark:hover:text-red-400 text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 transition-colors"
+                  className="w-full h-9 px-3 rounded-md border border-[#cbd9ea] dark:border-[#244068] hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-700 dark:hover:text-red-400 text-xs font-medium text-[#314a68] dark:text-slate-300 flex items-center gap-2 transition-colors"
                 >
                   <XCircle className="w-3.5 h-3.5" />
                   Cancel Ticket
@@ -718,7 +718,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
               )}
               {isAssignedToMe &&
                 (ticket.status === 'Assigned' || ticket.status === 'Accepted') && (
-                  <p className="pt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <p className="pt-1 text-[11px] text-[#526d8e] dark:text-slate-400 leading-relaxed">
                     {ticket.status === 'Assigned'
                       ? 'Accept assignment and start working to unlock Mark as Resolved.'
                       : 'Click Start Working to move this ticket to In Progress and unlock Mark as Resolved.'}
@@ -732,7 +732,7 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                 !canEscalate &&
                 !canReject &&
                 !canCancel && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#526d8e] dark:text-slate-400">
                     No additional workflow transitions available for your active demo role on this
                     ticket status.
                   </p>
@@ -741,54 +741,54 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
           </section>
 
           {/* Ticket Details Summary */}
-          <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-            <h2 className="font-semibold text-slate-500 dark:text-slate-400">
+          <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-3 text-xs">
+            <h2 className="font-semibold text-[#526d8e] dark:text-slate-400">
               Ticket Information
             </h2>
             <dl className="space-y-2.5">
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500 dark:text-slate-400">Ticket ID</dt>
-                <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                <dt className="text-[#526d8e] dark:text-slate-400">Ticket ID</dt>
+                <dd className="font-mono font-semibold text-[#0c2340] dark:text-slate-100">
                   {ticket.id}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500 dark:text-slate-400">Department</dt>
-                <dd className="font-medium text-slate-900 dark:text-slate-100">
+                <dt className="text-[#526d8e] dark:text-slate-400">Department</dt>
+                <dd className="font-medium text-[#0c2340] dark:text-slate-100">
                   {ticket.department}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500 dark:text-slate-400">Escalation</dt>
+                <dt className="text-[#526d8e] dark:text-slate-400">Escalation</dt>
                 <dd>
                   <EscalationIndicator level={ticket.escalationLevel} />
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500 dark:text-slate-400">Active Rejections (14d)</dt>
-                <dd className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+                <dt className="text-[#526d8e] dark:text-slate-400">Active Rejections (14d)</dt>
+                <dd className="font-mono tabular-nums font-semibold text-[#0c2340] dark:text-slate-100">
                   {activeRejections.length} / {ticket.rejections.length} total
                 </dd>
               </div>
-              <div className="flex justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <dt className="text-slate-500 dark:text-slate-400">Created</dt>
-                <dd className="font-mono tabular-nums text-slate-700 dark:text-slate-300">
+              <div className="flex justify-between gap-2 pt-2 border-t border-[#e4edf7] dark:border-[#183052]">
+                <dt className="text-[#526d8e] dark:text-slate-400">Created</dt>
+                <dd className="font-mono tabular-nums text-[#314a68] dark:text-slate-300">
                   {formatDateTime(ticket.createdAt)}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500 dark:text-slate-400">Last Updated</dt>
-                <dd className="font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                <dt className="text-[#526d8e] dark:text-slate-400">Last Updated</dt>
+                <dd className="font-mono tabular-nums text-[#314a68] dark:text-slate-300">
                   {formatDateTime(ticket.updatedAt)}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500 dark:text-slate-400">Target Due</dt>
+                <dt className="text-[#526d8e] dark:text-slate-400">Target Due</dt>
                 <dd
                   className={`font-mono tabular-nums ${
                     overdue
                       ? 'text-red-600 dark:text-red-400 font-semibold'
-                      : 'text-slate-700 dark:text-slate-300'
+                      : 'text-[#314a68] dark:text-slate-300'
                   }`}
                 >
                   {formatDateTime(ticket.dueAt)}
@@ -798,25 +798,25 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
           </section>
 
           {/* Reporter Details */}
-          <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-            <h2 className="font-semibold text-slate-500 dark:text-slate-400">Reporter Details</h2>
+          <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-3 text-xs">
+            <h2 className="font-semibold text-[#526d8e] dark:text-slate-400">Reporter Details</h2>
             {reporter ? (
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-semibold flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded bg-[#dce7f4] dark:bg-[#183052] text-[#0c2340] dark:text-slate-100 font-semibold flex items-center justify-center shrink-0">
                     {getEmployeeInitials(reporter.name)}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                    <p className="font-semibold text-[#0c2340] dark:text-slate-100 truncate">
                       {reporter.name}
                     </p>
-                    <p className="text-slate-500 dark:text-slate-400 truncate">{reporter.title}</p>
+                    <p className="text-[#526d8e] dark:text-slate-400 truncate">{reporter.title}</p>
                   </div>
                 </div>
-                <p className="text-slate-600 dark:text-slate-400">
+                <p className="text-[#314a68] dark:text-slate-400">
                   {reporter.department} · {reporter.team}
                 </p>
-                <p className="font-mono text-[11px] text-slate-500 truncate">{reporter.email}</p>
+                <p className="font-mono text-[11px] text-[#526d8e] truncate">{reporter.email}</p>
               </div>
             ) : (
               <p className="text-slate-500">Unknown reporter</p>
@@ -824,41 +824,41 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
           </section>
 
           {/* Assignment Details */}
-          <section className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-            <h2 className="font-semibold text-slate-500 dark:text-slate-400">Assignment Details</h2>
+          <section className="p-5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] space-y-3 text-xs">
+            <h2 className="font-semibold text-[#526d8e] dark:text-slate-400">Assignment Details</h2>
             {assignedAgent ? (
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded bg-blue-600 text-white font-semibold flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded bg-[#0369a1] dark:bg-[#0284c7] text-white font-semibold flex items-center justify-center shrink-0">
                     {getEmployeeInitials(assignedAgent.name)}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                    <p className="font-semibold text-[#0c2340] dark:text-slate-100 truncate">
                       {assignedAgent.name}
                     </p>
-                    <p className="text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-[#526d8e] dark:text-slate-400 truncate">
                       {assignedAgent.team}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-slate-500 dark:text-slate-400">Availability</span>
+                  <span className="text-[#526d8e] dark:text-slate-400">Availability</span>
                   <AvailabilityIndicator availability={assignedAgent.availability} />
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">Active Load</span>
-                  <span className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+                  <span className="text-[#526d8e] dark:text-slate-400">Active Load</span>
+                  <span className="font-mono tabular-nums font-semibold text-[#0c2340] dark:text-slate-100">
                     {computeAgentActiveTicketCount(state.tickets, assignedAgent.id)} /{' '}
                     {assignedAgent.maxWorkload}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">Shift</span>
-                  <span className="text-slate-700 dark:text-slate-300">{assignedAgent.shift}</span>
+                  <span className="text-[#526d8e] dark:text-slate-400">Shift</span>
+                  <span className="text-[#314a68] dark:text-slate-300">{assignedAgent.shift}</span>
                 </div>
               </div>
             ) : (
-              <p className="text-slate-500 dark:text-slate-400">
+              <p className="text-[#526d8e] dark:text-slate-400">
                 Currently unassigned and waiting in the Unassigned Queue.
               </p>
             )}

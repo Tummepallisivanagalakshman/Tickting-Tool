@@ -143,16 +143,16 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040b16]/70 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="workflow-modal-title"
     >
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div className="bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#244068] rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col">
+        <div className="px-5 py-4 border-b border-[#e4edf7] dark:border-[#183052] flex items-center justify-between">
           <h2
             id="workflow-modal-title"
-            className="text-base font-semibold text-slate-900 dark:text-slate-100"
+            className="text-base font-semibold text-[#0c2340] dark:text-slate-100"
           >
             {titleMap[modalType]}
           </h2>
@@ -160,7 +160,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="p-1.5 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1.5 rounded text-[#6f89a8] hover:text-[#0c2340] dark:hover:text-slate-200 hover:bg-[#eff5fc] dark:hover:bg-[#132b4f]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -176,10 +176,10 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
           {/* REJECT ASSIGNMENT */}
           {modalType === 'reject' && (
             <>
-              <div className="p-3.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+              <div className="p-3.5 rounded-md bg-[#f1f6fc] dark:bg-[#09182e] border border-[#d5e2f0] dark:border-[#183052] text-xs text-[#314a68] dark:text-[#93b4d8] space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span>Active rejections (last 14 days)</span>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                  <span className="font-mono font-semibold text-[#0c2340] dark:text-slate-100">
                     {activeRejectionsCount} → {projectedRejections}
                   </span>
                 </div>
@@ -212,7 +212,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
               <div>
                 <label
                   htmlFor="reject-reason"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
                 >
                   Mandatory Rejection Reason *
                 </label>
@@ -222,7 +222,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="Explain why this ticket cannot be handled by your role/team (e.g., requires Development DB access or wrong department routing)..."
-                  className="w-full p-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                  className="w-full p-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
                   required
                 />
               </div>
@@ -233,7 +233,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
           {modalType === 'escalate' && (
             <>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5">
                   Escalation Target *
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -244,8 +244,8 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                       onClick={() => setEscalationLevel(lvl)}
                       className={`px-3 py-2.5 rounded-md border text-xs font-semibold text-left transition-colors ${
                         escalationLevel === lvl
-                          ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                          ? 'border-[#0369a1] dark:border-sky-400 bg-[#ebf4fd] dark:bg-sky-950/60 text-[#035388] dark:text-sky-300'
+                          : 'border-[#c5d6e9] dark:border-[#244068] text-[#314a68] dark:text-slate-300 hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]'
                       }`}
                     >
                       {lvl}
@@ -256,7 +256,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
               <div>
                 <label
                   htmlFor="escalate-reason"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
                 >
                   Escalation Reason *
                 </label>
@@ -266,7 +266,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="State blockers, SLA risk, or required leadership approvals..."
-                  className="w-full p-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                  className="w-full p-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
                   required
                 />
               </div>
@@ -278,7 +278,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
             <div>
               <label
                 htmlFor="cancel-reason"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
               >
                 Mandatory Cancellation Reason *
               </label>
@@ -288,7 +288,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g., Duplicate request, issue resolved independently, or no longer needed..."
-                className="w-full p-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                className="w-full p-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
                 required
               />
             </div>
@@ -299,7 +299,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
             <div>
               <label
                 htmlFor="resolve-summary"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
               >
                 Resolution Summary *
               </label>
@@ -309,7 +309,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Document root cause and actions completed to resolve this ticket..."
-                className="w-full p-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                className="w-full p-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
                 required
               />
             </div>
@@ -319,7 +319,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
           {modalType === 'reassign' && (
             <>
               <div>
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                <p className="text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-2">
                   Select Agent (showing live workload & availability)
                 </p>
                 <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
@@ -328,8 +328,8 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                     onClick={() => setSelectedAgentId('')}
                     className={`w-full text-left px-3 py-2 rounded-md border text-xs transition-colors ${
                       selectedAgentId === ''
-                        ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 font-semibold'
-                        : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        ? 'border-[#0369a1] dark:border-sky-400 bg-[#ebf4fd] dark:bg-sky-950/60 text-[#035388] dark:text-sky-300 font-semibold'
+                        : 'border-[#d5e2f0] dark:border-[#183052] text-[#314a68] dark:text-slate-300 hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]'
                     }`}
                   >
                     Return to Unassigned Queue
@@ -346,15 +346,15 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                         onClick={() => setSelectedAgentId(agent.id)}
                         className={`w-full text-left px-3 py-2 rounded-md border transition-colors flex items-center justify-between gap-2 ${
                           selected
-                            ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50'
-                            : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
+                            ? 'border-[#0369a1] dark:border-sky-400 bg-[#ebf4fd] dark:bg-sky-950/60'
+                            : 'border-[#d5e2f0] dark:border-[#183052] hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]'
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                          <p className="text-xs font-semibold text-[#0c2340] dark:text-slate-100 truncate">
                             {agent.name}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          <p className="text-[11px] text-[#526d8e] dark:text-[#93b4d8] truncate">
                             {agent.department} · {agent.team}
                           </p>
                         </div>
@@ -364,7 +364,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                             className={`font-mono tabular-nums text-xs ${
                               atCap
                                 ? 'text-red-600 dark:text-red-400 font-semibold'
-                                : 'text-slate-600 dark:text-slate-300'
+                                : 'text-[#314a68] dark:text-slate-300'
                             }`}
                           >
                             {active}/{agent.maxWorkload}
@@ -379,7 +379,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
               <div>
                 <label
                   htmlFor="reassign-note"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
                 >
                   Handoff Note (Optional)
                 </label>
@@ -389,7 +389,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="Optional routing context for the assigned agent..."
-                  className="w-full h-9 px-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                  className="w-full h-9 px-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
                 />
               </div>
             </>
@@ -398,13 +398,13 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
           {/* PROTOTYPE ATTACHMENT */}
           {modalType === 'attachment' && (
             <>
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+              <div className="p-3 rounded-md bg-[#f1f6fc] dark:bg-[#09182e] border border-[#d5e2f0] dark:border-[#183052] text-xs text-[#314a68] dark:text-[#93b4d8]">
                 Prototype interaction only — adds file metadata to this ticket locally without
                 uploading files to a backend server.
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                <p className="text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-2">
                   Quick Sample Files
                 </p>
                 <div className="space-y-1.5">
@@ -416,13 +416,13 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                         addAttachment(ticket.id, file.name, file.size, file.type);
                         onClose();
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors"
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-md border border-[#d5e2f0] dark:border-[#183052] hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f] text-left transition-colors"
                     >
-                      <span className="flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
-                        <Paperclip className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <span className="flex items-center gap-2 text-xs font-medium text-[#0c2340] dark:text-slate-200 truncate">
+                        <Paperclip className="w-3.5 h-3.5 text-[#6f89a8] shrink-0" />
                         {file.name}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-500 shrink-0">
+                      <span className="font-mono text-[11px] text-[#526d8e] dark:text-[#93b4d8] shrink-0">
                         {file.size}
                       </span>
                     </button>
@@ -433,7 +433,7 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
               <div>
                 <label
                   htmlFor="custom-file-name"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
                 >
                   Or Enter Custom Filename
                 </label>
@@ -443,17 +443,17 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                   value={customFileName}
                   onChange={(e) => setCustomFileName(e.target.value)}
                   placeholder="e.g., network-capture-dec07.pcap"
-                  className="w-full h-9 px-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                  className="w-full h-9 px-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
                 />
               </div>
             </>
           )}
 
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#e4edf7] dark:border-[#183052] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="px-4 py-2 text-xs font-medium text-[#314a68] dark:text-slate-300 bg-white dark:bg-[#0e213d] border border-[#c5d6e9] dark:border-[#244068] rounded-md hover:bg-[#eff5fc] dark:hover:bg-[#132b4f] transition-colors"
             >
               Cancel
             </button>
@@ -464,7 +464,9 @@ export const WorkflowActionModals: React.FC<WorkflowActionModalsProps> = ({
                   ? 'bg-red-600 hover:bg-red-700'
                   : modalType === 'escalate'
                     ? 'bg-amber-600 hover:bg-amber-700'
-                    : 'bg-blue-600 hover:bg-blue-700'
+                    : modalType === 'resolve'
+                      ? 'bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500'
+                      : 'bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9]'
               }`}
             >
               {modalType === 'reject'

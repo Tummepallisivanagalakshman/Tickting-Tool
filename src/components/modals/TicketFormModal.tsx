@@ -109,21 +109,21 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040b16]/70 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ticket-form-modal-title"
     >
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-xl w-full max-w-xl max-h-[90vh] flex flex-col">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div className="bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#244068] rounded-lg shadow-xl w-full max-w-xl max-h-[90vh] flex flex-col">
+        <div className="px-6 py-4 border-b border-[#e4edf7] dark:border-[#183052] flex items-center justify-between">
           <div>
             <h2
               id="ticket-form-modal-title"
-              className="text-base font-semibold text-slate-900 dark:text-slate-100"
+              className="text-base font-semibold text-[#0c2340] dark:text-slate-100"
             >
               {editingTicket ? `Edit Ticket ${editingTicket.id}` : 'Create Internal Ticket'}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#526d8e] dark:text-[#93b4d8] mt-0.5">
               {editingTicket
                 ? 'Update ticket metadata. Changes are logged in the audit trail.'
                 : 'Submitted tickets appear immediately under My Tickets and the department queue.'}
@@ -133,7 +133,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1.5 rounded text-[#6f89a8] hover:text-[#0c2340] dark:hover:text-slate-200 hover:bg-[#eff5fc] dark:hover:bg-[#132b4f]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -149,7 +149,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
           <div>
             <label
               htmlFor="ticket-title"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
             >
               Ticket Title *
             </label>
@@ -159,7 +159,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Unable to export OCR batch manifest for Denver Facility"
-              className="w-full h-9 px-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+              className="w-full h-9 px-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
               required
             />
           </div>
@@ -168,7 +168,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
             <div>
               <label
                 htmlFor="ticket-dept"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
               >
                 Department *
               </label>
@@ -176,7 +176,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
                 id="ticket-dept"
                 value={department}
                 onChange={(e) => setDepartment(e.target.value as DepartmentName)}
-                className="w-full h-9 px-2.5 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                className="w-full h-9 px-2.5 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
               >
                 {ALL_DEPARTMENTS.map((dept) => (
                   <option key={dept} value={dept}>
@@ -189,7 +189,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
             <div>
               <label
                 htmlFor="ticket-priority"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
               >
                 Priority *
               </label>
@@ -197,7 +197,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
                 id="ticket-priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as TicketPriority)}
-                className="w-full h-9 px-2.5 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                className="w-full h-9 px-2.5 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
               >
                 {ALL_PRIORITIES.map((p) => (
                   <option key={p} value={p}>
@@ -210,7 +210,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
             <div>
               <label
                 htmlFor="ticket-due"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
               >
                 Target Due Date *
               </label>
@@ -219,7 +219,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full h-9 px-2.5 text-sm font-mono rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                className="w-full h-9 px-2.5 text-sm font-mono rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
                 required
               />
             </div>
@@ -229,7 +229,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
             <div>
               <label
                 htmlFor="ticket-assignee"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
               >
                 Initial Assigned Agent (Optional)
               </label>
@@ -237,7 +237,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
                 id="ticket-assignee"
                 value={assignedAgentId}
                 onChange={(e) => setAssignedAgentId(e.target.value)}
-                className="w-full h-9 px-2.5 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
+                className="w-full h-9 px-2.5 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
               >
                 <option value="">Leave in Unassigned Queue</option>
                 {eligibleAgents.map((agent) => {
@@ -256,7 +256,7 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
           <div>
             <label
               htmlFor="ticket-desc"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-semibold text-[#314a68] dark:text-slate-300 mb-1.5"
             >
               Description & Context *
             </label>
@@ -266,22 +266,22 @@ export const TicketFormModal: React.FC<TicketFormModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Include impacted workflow, affected users, error codes, or steps to reproduce..."
-              className="w-full p-3 text-sm rounded-md bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 resize-y"
+              className="w-full p-3 text-sm rounded-md bg-[#f8fbff] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400 resize-y"
               required
             />
           </div>
 
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#e4edf7] dark:border-[#183052] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="px-4 py-2 text-xs font-medium text-[#314a68] dark:text-slate-300 bg-white dark:bg-[#0e213d] border border-[#c5d6e9] dark:border-[#244068] rounded-md hover:bg-[#eff5fc] dark:hover:bg-[#132b4f] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] rounded-md transition-colors"
             >
               {editingTicket ? 'Save Changes' : 'Submit Ticket'}
             </button>

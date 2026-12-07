@@ -196,16 +196,16 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0c2340] dark:text-slate-100">
             {copy.title}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{copy.subtitle}</p>
+          <p className="text-sm text-[#526d8e] dark:text-slate-400 mt-1">{copy.subtitle}</p>
         </div>
 
         <button
           type="button"
           onClick={onOpenCreateTicket}
-          className="h-9 px-3.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="h-9 px-3.5 rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Create Ticket
@@ -213,27 +213,27 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
       </div>
 
       {/* Filter Bar */}
-      <div className="p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
+      <div className="p-3.5 rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#5b7494] dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter by ID, title, reporter, or agent..."
             aria-label="Filter tickets"
-            className="w-full h-9 pl-9 pr-3 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+            className="w-full h-9 pl-9 pr-3 text-sm rounded-md bg-[#eff5fc] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-100 placeholder:text-[#6680a1] dark:placeholder:text-slate-400 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Filter className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
+          <Filter className="w-3.5 h-3.5 text-[#5b7494] dark:text-slate-400 hidden sm:block" />
 
           <select
             aria-label="Filter by department"
             value={department}
             onChange={(e) => setDepartment(e.target.value as DepartmentName | 'ALL')}
-            className="h-9 px-2.5 text-xs font-medium rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+            className="h-9 px-2.5 text-xs font-medium rounded-md bg-[#eff5fc] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-200 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
           >
             <option value="ALL">All Departments</option>
             {ALL_DEPARTMENTS.map((d) => (
@@ -247,7 +247,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
             aria-label="Filter by priority"
             value={priority}
             onChange={(e) => setPriority(e.target.value as TicketPriority | 'ALL')}
-            className="h-9 px-2.5 text-xs font-medium rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+            className="h-9 px-2.5 text-xs font-medium rounded-md bg-[#eff5fc] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-200 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
           >
             <option value="ALL">All Priorities</option>
             {ALL_PRIORITIES.map((p) => (
@@ -266,7 +266,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                   e.target.value as TicketStatus | 'ALL' | 'OVERDUE' | 'UNASSIGNED'
                 )
               }
-              className="h-9 px-2.5 text-xs font-medium rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+              className="h-9 px-2.5 text-xs font-medium rounded-md bg-[#eff5fc] dark:bg-[#06101f] border border-[#c5d6e9] dark:border-[#244068] text-[#0c2340] dark:text-slate-200 focus:outline-none focus:border-[#0369a1] dark:focus:border-sky-400"
             >
               <option value="ALL">All Statuses</option>
               <option value="OVERDUE">Overdue SLA Only</option>
@@ -295,7 +295,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
       {/* Quick Status Tabs (All / Active / In Progress / Resolved / Closed) */}
       {mode !== 'unassigned' && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-xs">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-[#dce7f4] dark:bg-[#09182e] border border-[#cbd9ea] dark:border-[#183052] text-xs">
             {(
               [
                 { id: 'ALL', label: 'All', count: baseTickets.length },
@@ -329,12 +329,12 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                   onClick={() => setStatusFilter(tab.id)}
                   className={`px-3 py-1.5 rounded font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                     activeTab
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                      ? 'bg-[#0c2340] dark:bg-[#0284c7] text-white shadow-xs'
+                      : 'text-[#314a68] dark:text-slate-400 hover:text-[#0c2340] dark:hover:text-slate-100'
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className="font-mono tabular-nums text-[11px] text-slate-400">
+                  <span className={`font-mono tabular-nums text-[11px] ${activeTab ? 'text-sky-200 dark:text-sky-100' : 'text-[#5b7494] dark:text-slate-400'}`}>
                     {tab.count}
                   </span>
                 </button>
@@ -342,9 +342,9 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
             })}
           </div>
 
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-[#526d8e] dark:text-slate-400">
             Showing{' '}
-            <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+            <span className="font-mono font-semibold text-[#0c2340] dark:text-slate-100">
               {filteredTickets.length}
             </span>{' '}
             of <span className="font-mono">{baseTickets.length}</span> tickets
@@ -353,10 +353,10 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
       )}
 
       {mode === 'unassigned' && (
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex items-center justify-between text-xs text-[#526d8e] dark:text-slate-400">
           <span>
             Showing{' '}
-            <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+            <span className="font-mono font-semibold text-[#0c2340] dark:text-slate-100">
               {filteredTickets.length}
             </span>{' '}
             of <span className="font-mono">{baseTickets.length}</span> unassigned tickets
@@ -365,13 +365,13 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
       )}
 
       {/* Table */}
-      <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div className="rounded-lg bg-white dark:bg-[#0e213d] border border-[#cbd9ea] dark:border-[#1d385e] overflow-hidden">
         {filteredTickets.length === 0 ? (
           <div className="py-14 px-6 text-center">
-            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <p className="text-sm font-semibold text-[#0c2340] dark:text-slate-100">
               {copy.emptyTitle}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+            <p className="text-xs text-[#526d8e] dark:text-slate-400 mt-1 max-w-md mx-auto">
               {copy.emptySubtitle}
             </p>
             <div className="mt-4 flex items-center justify-center gap-2.5">
@@ -379,7 +379,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-3.5 py-2 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="px-3.5 py-2 text-xs font-medium rounded-md border border-[#cbd9ea] dark:border-[#244068] text-[#314a68] dark:text-slate-300 hover:bg-[#f1f6fc] dark:hover:bg-[#132b4f]"
                 >
                   Clear Filters
                 </button>
@@ -387,7 +387,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenCreateTicket}
-                className="px-3.5 py-2 text-xs font-semibold rounded-md bg-blue-600 hover:bg-blue-700 text-white"
+                className="px-3.5 py-2 text-xs font-semibold rounded-md bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white"
               >
                 Create Ticket
               </button>
@@ -397,7 +397,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <tr className="border-b border-[#d5e2f0] dark:border-[#183052] bg-[#f1f6fc] dark:bg-[#09182e] text-xs font-semibold text-[#47607e] dark:text-slate-400">
                   <th className="py-3 px-4 whitespace-nowrap">Ticket ID</th>
                   <th className="py-3 px-4 min-w-[260px]">Title & Context</th>
                   <th className="py-3 px-4 whitespace-nowrap">Department</th>
@@ -409,7 +409,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                   <th className="py-3 px-4 whitespace-nowrap text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <tbody className="divide-y divide-[#eef4fb] dark:divide-[#183052] text-sm">
                 {filteredTickets.map((ticket) => {
                   const reporter = empMap.get(ticket.reporterId);
                   const agent = ticket.assignedAgentId
@@ -422,13 +422,13 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                     <tr
                       key={ticket.id}
                       onClick={() => openTicketDetail(ticket.id)}
-                      className="hover:bg-slate-50/90 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
+                      className="hover:bg-[#f4f8fd] dark:hover:bg-[#132b4f]/70 cursor-pointer transition-colors"
                     >
-                      <td className="py-3 px-4 font-mono tabular-nums text-xs font-semibold text-blue-700 dark:text-blue-400 whitespace-nowrap align-top">
+                      <td className="py-3 px-4 font-mono tabular-nums text-xs font-semibold text-[#0369a1] dark:text-sky-400 whitespace-nowrap align-top">
                         {ticket.id}
                       </td>
                       <td className="py-3 px-4 align-top">
-                        <p className="font-medium text-slate-900 dark:text-slate-100 leading-snug line-clamp-1">
+                        <p className="font-medium text-[#0c2340] dark:text-slate-100 leading-snug line-clamp-1">
                           {ticket.title}
                         </p>
                         <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -495,7 +495,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => acceptTicket(ticket.id)}
-                                className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white transition-colors"
                               >
                                 Accept
                               </button>
@@ -506,7 +506,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => startWorkingTicket(ticket.id)}
-                                className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white transition-colors"
                               >
                                 Start Work
                               </button>
@@ -520,7 +520,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onQuickResolve(ticket)}
-                                className="px-2.5 py-1 text-xs font-semibold rounded bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white transition-colors"
                               >
                                 Resolve
                               </button>
@@ -530,7 +530,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => closeTicket(ticket.id)}
-                                className="px-2.5 py-1 text-xs font-semibold rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-[#0c2340] dark:bg-[#0284c7] text-white hover:bg-[#14355e] dark:hover:bg-[#0ea5e9] transition-colors"
                               >
                                 Close
                               </button>
@@ -539,7 +539,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                             <button
                               type="button"
                               onClick={() => claimTicket(ticket.id)}
-                              className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                              className="px-2.5 py-1 text-xs font-semibold rounded bg-[#0369a1] hover:bg-[#075985] dark:bg-[#0284c7] dark:hover:bg-[#0ea5e9] text-white transition-colors"
                             >
                               Claim
                             </button>
@@ -549,7 +549,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                               type="button"
                               onClick={() => onQuickReassign(ticket)}
                               title="Assign / Reassign"
-                              className="p-1.5 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              className="p-1.5 rounded border border-[#cbd9ea] dark:border-[#244068] text-[#314a68] dark:text-slate-300 hover:bg-[#eaf2fc] dark:hover:bg-[#132b4f]"
                             >
                               <UserPlus className="w-3.5 h-3.5" />
                             </button>
@@ -557,7 +557,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                           <button
                             type="button"
                             onClick={() => openTicketDetail(ticket.id)}
-                            className="px-2.5 py-1 text-xs font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                            className="px-2.5 py-1 text-xs font-medium rounded border border-[#cbd9ea] dark:border-[#244068] text-[#314a68] dark:text-slate-300 hover:bg-[#eaf2fc] dark:hover:bg-[#132b4f] transition-colors"
                           >
                             Open
                           </button>

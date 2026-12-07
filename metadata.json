@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Desk",
+  "description": "Enterprise internal company ticketing management system prototype with unified employee-agent workflows, rejection tracking, team workload visibility, and role-based queues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

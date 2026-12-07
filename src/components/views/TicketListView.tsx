@@ -1,0 +1,480 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Filter,
+  Plus,
+  RotateCcw,
+  Search,
+  UserPlus,
+} from 'lucide-react';
+import { useTicketing } from '../../context/TicketingContext';
+import {
+  DepartmentName,
+  Ticket,
+  TicketPriority,
+  TicketStatus,
+} from '../../types/ticketing';
+import {
+  ALL_DEPARTMENTS,
+  ALL_PRIORITIES,
+  ALL_STATUSES,
+  formatShortDate,
+  getActiveRejections,
+  isTicketActive,
+  isTicketOverdue,
+  TEAM_LEAD_REJECTION_FLAG_THRESHOLD,
+} from '../../utils/ticketingHelpers';
+import { PriorityIndicator, TicketStatusIndicator } from '../common/StatusDisplay';
+
+export type TicketQueueMode = 'all' | 'my' | 'assigned' | 'unassigned';
+
+interface TicketListViewProps {
+  mode: TicketQueueMode;
+  onOpenCreateTicket: () => void;
+  onQuickReassign: (ticket: Ticket) => void;
+}
+
+const MODE_COPY: Record<
+  TicketQueueMode,
+  { title: string; subtitle: string; emptyTitle: string; emptySubtitle: string }
+> = {
+  all: {
+    title: 'All Tickets',
+    subtitle: 'Organization-wide ticketing ledger across all seven internal departments.',
+    emptyTitle: 'No matching tickets found',
+    emptySubtitle: 'Adjust your active filters or create a new internal request.',
+  },
+  my: {
+    title: 'My Tickets',
+    subtitle:
+      'Tickets you submitted as a requester — kept separate from your assigned agent work queue.',
+    emptyTitle: 'You have no submitted tickets matching these filters',
+    emptySubtitle: 'Submit a new request whenever you need support from another department.',
+  },
+  assigned: {
+    title: 'Assigned Tickets',
+    subtitle:
+      'Tickets assigned to your Agent queue. Accept, start working, post internal updates, reject with reason, or resolve.',
+    emptyTitle: 'Your assigned agent queue is clear',
+    emptySubtitle: 'Claim open items from the Unassigned Queue or adjust your filters.',
+  },
+  unassigned: {
+    title: 'Unassigned Queue',
+    subtitle:
+      'Incoming and returned tickets awaiting triage or agent ownership. Claim a ticket directly or assign to a teammate.',
+    emptyTitle: 'Unassigned queue is empty',
+    emptySubtitle: 'All active tickets currently have an assigned owner.',
+  },
+};
+
+export const TicketListView: React.FC<TicketListViewProps> = ({
+  mode,
+  onOpenCreateTicket,
+  onQuickReassign,
+}) => {
+  const {
+    state,
+    currentUser,
+    filterPreset,
+    clearFilterPreset,
+    openTicketDetail,
+    acceptTicket,
+    startWorkingTicket,
+    claimTicket,
+  } = useTicketing();
+
+  const [search, setSearch] = useState('');
+  const [department, setDepartment] = useState<DepartmentName | 'ALL'>('ALL');
+  const [priority, setPriority] = useState<TicketPriority | 'ALL'>('ALL');
+  const [statusFilter, setStatusFilter] = useState<
+    TicketStatus | 'ALL' | 'OVERDUE' | 'UNASSIGNED'
+  >('ALL');
+
+  // Apply dashboard KPI deep-link presets when navigating
+  useEffect(() => {
+    if (filterPreset) {
+      if (filterPreset.status) setStatusFilter(filterPreset.status);
+      if (filterPreset.priority) setPriority(filterPreset.priority);
+      if (filterPreset.department) setDepartment(filterPreset.department);
+      if (filterPreset.search !== undefined) setSearch(filterPreset.search);
+      clearFilterPreset();
+    } else {
+      setStatusFilter('ALL');
+      setPriority('ALL');
+      setDepartment('ALL');
+      setSearch('');
+    }
+  }, [mode, filterPreset, clearFilterPreset]);
+
+  const empMap = useMemo(
+    () => new Map(state.employees.map((e) => [e.id, e])),
+    [state.employees]
+  );
+
+  const canReassign =
+    state.demoRole === 'team_lead' ||
+    state.demoRole === 'manager' ||
+    state.demoRole === 'admin';
+
+  const baseTickets = useMemo(() => {
+    switch (mode) {
+      case 'my':
+        return state.tickets.filter((t) => t.reporterId === currentUser.id);
+      case 'assigned':
+        return state.tickets.filter((t) => t.assignedAgentId === currentUser.id);
+      case 'unassigned':
+        return state.tickets.filter(
+          (t) => t.assignedAgentId === null && isTicketActive(t.status)
+        );
+      case 'all':
+      default:
+        return state.tickets;
+    }
+  }, [state.tickets, mode, currentUser.id]);
+
+  const filteredTickets = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return baseTickets.filter((t) => {
+      if (department !== 'ALL' && t.department !== department) return false;
+      if (priority !== 'ALL' && t.priority !== priority) return false;
+
+      if (statusFilter === 'OVERDUE') {
+        if (!isTicketOverdue(t)) return false;
+      } else if (statusFilter === 'UNASSIGNED') {
+        if (t.assignedAgentId !== null || !isTicketActive(t.status)) return false;
+      } else if (statusFilter !== 'ALL' && t.status !== statusFilter) {
+        return false;
+      }
+
+      if (q) {
+        const reporterName = empMap.get(t.reporterId)?.name.toLowerCase() ?? '';
+        const agentName = t.assignedAgentId
+          ? (empMap.get(t.assignedAgentId)?.name.toLowerCase() ?? '')
+          : '';
+        const matches =
+          t.id.toLowerCase().includes(q) ||
+          t.title.toLowerCase().includes(q) ||
+          t.department.toLowerCase().includes(q) ||
+          reporterName.includes(q) ||
+          agentName.includes(q);
+        if (!matches) return false;
+      }
+      return true;
+    });
+  }, [baseTickets, department, priority, statusFilter, search, empMap]);
+
+  const hasActiveFilters =
+    search.trim() !== '' ||
+    department !== 'ALL' ||
+    priority !== 'ALL' ||
+    statusFilter !== 'ALL';
+
+  const resetFilters = () => {
+    setSearch('');
+    setDepartment('ALL');
+    setPriority('ALL');
+    setStatusFilter('ALL');
+  };
+
+  const copy = MODE_COPY[mode];
+
+  return (
+    <div className="space-y-5">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            {copy.title}
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{copy.subtitle}</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenCreateTicket}
+          className="h-9 px-3.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+        >
+          <Plus className="w-4 h-4" />
+          Create Ticket
+        </button>
+      </div>
+
+      {/* Filter Bar */}
+      <div className="p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
+        <div className="relative flex-1 min-w-[220px]">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Filter by ID, title, reporter, or agent..."
+            aria-label="Filter tickets"
+            className="w-full h-9 pl-9 pr-3 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Filter className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
+
+          <select
+            aria-label="Filter by department"
+            value={department}
+            onChange={(e) => setDepartment(e.target.value as DepartmentName | 'ALL')}
+            className="h-9 px-2.5 text-xs font-medium rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+          >
+            <option value="ALL">All Departments</option>
+            {ALL_DEPARTMENTS.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Filter by priority"
+            value={priority}
+            onChange={(e) => setPriority(e.target.value as TicketPriority | 'ALL')}
+            className="h-9 px-2.5 text-xs font-medium rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+          >
+            <option value="ALL">All Priorities</option>
+            {ALL_PRIORITIES.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </select>
+
+          {mode !== 'unassigned' && (
+            <select
+              aria-label="Filter by status"
+              value={statusFilter}
+              onChange={(e) =>
+                setStatusFilter(
+                  e.target.value as TicketStatus | 'ALL' | 'OVERDUE' | 'UNASSIGNED'
+                )
+              }
+              className="h-9 px-2.5 text-xs font-medium rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+            >
+              <option value="ALL">All Statuses</option>
+              <option value="OVERDUE">Overdue SLA Only</option>
+              <option value="UNASSIGNED">Unassigned Active</option>
+              {ALL_STATUSES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="h-9 px-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 inline-flex items-center gap-1 whitespace-nowrap"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Results Count */}
+      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span>
+          Showing <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">{filteredTickets.length}</span> of{' '}
+          <span className="font-mono">{baseTickets.length}</span> tickets
+        </span>
+        {statusFilter === 'OVERDUE' && (
+          <span className="text-red-600 dark:text-red-400 font-medium">
+            Filtered: Overdue SLA tickets
+          </span>
+        )}
+      </div>
+
+      {/* Table */}
+      <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+        {filteredTickets.length === 0 ? (
+          <div className="py-14 px-6 text-center">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              {copy.emptyTitle}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+              {copy.emptySubtitle}
+            </p>
+            <div className="mt-4 flex items-center justify-center gap-2.5">
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="px-3.5 py-2 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                >
+                  Clear Filters
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onOpenCreateTicket}
+                className="px-3.5 py-2 text-xs font-semibold rounded-md bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                Create Ticket
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <th className="py-3 px-4 whitespace-nowrap">Ticket ID</th>
+                  <th className="py-3 px-4 min-w-[260px]">Title & Context</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Department</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Reporter</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Assigned Agent</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Priority</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Status</th>
+                  <th className="py-3 px-4 whitespace-nowrap text-right">Updated</th>
+                  <th className="py-3 px-4 whitespace-nowrap text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                {filteredTickets.map((ticket) => {
+                  const reporter = empMap.get(ticket.reporterId);
+                  const agent = ticket.assignedAgentId
+                    ? empMap.get(ticket.assignedAgentId)
+                    : null;
+                  const overdue = isTicketOverdue(ticket);
+                  const activeRejections = getActiveRejections(ticket.rejections).length;
+
+                  return (
+                    <tr
+                      key={ticket.id}
+                      onClick={() => openTicketDetail(ticket.id)}
+                      className="hover:bg-slate-50/90 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
+                    >
+                      <td className="py-3 px-4 font-mono tabular-nums text-xs font-semibold text-blue-700 dark:text-blue-400 whitespace-nowrap align-top">
+                        {ticket.id}
+                      </td>
+                      <td className="py-3 px-4 align-top">
+                        <p className="font-medium text-slate-900 dark:text-slate-100 leading-snug line-clamp-1">
+                          {ticket.title}
+                        </p>
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                          <span className="font-mono tabular-nums">
+                            Created {formatShortDate(ticket.createdAt)}
+                          </span>
+                          {overdue && (
+                            <>
+                              <span>·</span>
+                              <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400 font-medium">
+                                <AlertTriangle className="w-3 h-3" />
+                                Overdue
+                              </span>
+                            </>
+                          )}
+                          {activeRejections > 0 && (
+                            <>
+                              <span>·</span>
+                              <span
+                                className={`font-mono tabular-nums ${
+                                  activeRejections >= TEAM_LEAD_REJECTION_FLAG_THRESHOLD
+                                    ? 'text-red-600 dark:text-red-400 font-semibold'
+                                    : 'text-amber-700 dark:text-amber-400'
+                                }`}
+                              >
+                                {activeRejections} rejection{activeRejections === 1 ? '' : 's'} (14d)
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap align-top">
+                        {ticket.department}
+                      </td>
+                      <td className="py-3 px-4 text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap align-top">
+                        {reporter?.name ?? 'Unknown'}
+                      </td>
+                      <td className="py-3 px-4 text-xs whitespace-nowrap align-top">
+                        {agent ? (
+                          <span className="text-slate-900 dark:text-slate-200 font-medium">
+                            {agent.name}
+                          </span>
+                        ) : (
+                          <span className="text-slate-400 italic">Unassigned</span>
+                        )}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap align-top">
+                        <PriorityIndicator priority={ticket.priority} />
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap align-top">
+                        <TicketStatusIndicator status={ticket.status} />
+                      </td>
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap align-top">
+                        {formatShortDate(ticket.updatedAt)}
+                      </td>
+                      <td
+                        className="py-3 px-4 text-right whitespace-nowrap align-top"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          {mode === 'assigned' &&
+                            ticket.assignedAgentId === currentUser.id &&
+                            ticket.status === 'Assigned' && (
+                              <button
+                                type="button"
+                                onClick={() => acceptTicket(ticket.id)}
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                              >
+                                Accept
+                              </button>
+                            )}
+                          {mode === 'assigned' &&
+                            ticket.assignedAgentId === currentUser.id &&
+                            ticket.status === 'Accepted' && (
+                              <button
+                                type="button"
+                                onClick={() => startWorkingTicket(ticket.id)}
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                              >
+                                Start Work
+                              </button>
+                            )}
+                          {mode === 'unassigned' && currentUser.isAgent && (
+                            <button
+                              type="button"
+                              onClick={() => claimTicket(ticket.id)}
+                              className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                            >
+                              Claim
+                            </button>
+                          )}
+                          {canReassign && isTicketActive(ticket.status) && (
+                            <button
+                              type="button"
+                              onClick={() => onQuickReassign(ticket)}
+                              title="Assign / Reassign"
+                              className="p-1.5 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            >
+                              <UserPlus className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => openTicketDetail(ticket.id)}
+                            className="px-2.5 py-1 text-xs font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                          >
+                            Open
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

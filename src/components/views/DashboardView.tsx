@@ -165,7 +165,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenCreateTicket
 
   const targetTicketNav = canRoleAccessNav(state.demoRole, 'all-tickets')
     ? 'all-tickets'
-    : 'my-tickets';
+    : canRoleAccessNav(state.demoRole, 'assigned-tickets')
+      ? 'assigned-tickets'
+      : 'my-tickets';
 
   const kpiCards = [
     {

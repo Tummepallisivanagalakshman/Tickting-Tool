@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Filter,
@@ -32,6 +32,7 @@ interface TicketListViewProps {
   mode: TicketQueueMode;
   onOpenCreateTicket: () => void;
   onQuickReassign: (ticket: Ticket) => void;
+  onQuickResolve: (ticket: Ticket) => void;
 }
 
 const MODE_COPY: Record<
@@ -71,6 +72,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
   mode,
   onOpenCreateTicket,
   onQuickReassign,
+  onQuickResolve,
 }) => {
   const {
     state,
@@ -81,6 +83,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
     acceptTicket,
     startWorkingTicket,
     claimTicket,
+    closeTicket,
   } = useTicketing();
 
   const [search, setSearch] = useState('');
@@ -90,21 +93,31 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
     TicketStatus | 'ALL' | 'OVERDUE' | 'UNASSIGNED'
   >('ALL');
 
-  // Apply dashboard KPI deep-link presets when navigating
+  const prevModeRef = useRef<TicketQueueMode>(mode);
+
+  // Reset filters when switching between ticket queues (unless arriving with a deep-link preset)
+  useEffect(() => {
+    if (prevModeRef.current !== mode) {
+      prevModeRef.current = mode;
+      if (!filterPreset) {
+        setStatusFilter('ALL');
+        setPriority('ALL');
+        setDepartment('ALL');
+        setSearch('');
+      }
+    }
+  }, [mode, filterPreset]);
+
+  // Apply dashboard / directory deep-link presets without wiping them on clear
   useEffect(() => {
     if (filterPreset) {
-      if (filterPreset.status) setStatusFilter(filterPreset.status);
-      if (filterPreset.priority) setPriority(filterPreset.priority);
-      if (filterPreset.department) setDepartment(filterPreset.department);
-      if (filterPreset.search !== undefined) setSearch(filterPreset.search);
+      setStatusFilter(filterPreset.status ?? 'ALL');
+      setPriority(filterPreset.priority ?? 'ALL');
+      setDepartment(filterPreset.department ?? 'ALL');
+      setSearch(filterPreset.search ?? '');
       clearFilterPreset();
-    } else {
-      setStatusFilter('ALL');
-      setPriority('ALL');
-      setDepartment('ALL');
-      setSearch('');
     }
-  }, [mode, filterPreset, clearFilterPreset]);
+  }, [filterPreset, clearFilterPreset]);
 
   const empMap = useMemo(
     () => new Map(state.employees.map((e) => [e.id, e])),
@@ -279,18 +292,77 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
         </div>
       </div>
 
-      {/* Results Count */}
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-        <span>
-          Showing <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">{filteredTickets.length}</span> of{' '}
-          <span className="font-mono">{baseTickets.length}</span> tickets
-        </span>
-        {statusFilter === 'OVERDUE' && (
-          <span className="text-red-600 dark:text-red-400 font-medium">
-            Filtered: Overdue SLA tickets
+      {/* Quick Status Tabs (All / Active / In Progress / Resolved / Closed) */}
+      {mode !== 'unassigned' && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-xs">
+            {(
+              [
+                { id: 'ALL', label: 'All', count: baseTickets.length },
+                {
+                  id: 'In Progress',
+                  label: 'In Progress',
+                  count: baseTickets.filter((t) => t.status === 'In Progress').length,
+                },
+                {
+                  id: 'Resolved',
+                  label: 'Resolved',
+                  count: baseTickets.filter((t) => t.status === 'Resolved').length,
+                },
+                {
+                  id: 'Closed',
+                  label: 'Closed',
+                  count: baseTickets.filter((t) => t.status === 'Closed').length,
+                },
+                {
+                  id: 'OVERDUE',
+                  label: 'Overdue',
+                  count: baseTickets.filter((t) => isTicketOverdue(t)).length,
+                },
+              ] as const
+            ).map((tab) => {
+              const activeTab = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`px-3 py-1.5 rounded font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                    activeTab
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className="font-mono tabular-nums text-[11px] text-slate-400">
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            Showing{' '}
+            <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+              {filteredTickets.length}
+            </span>{' '}
+            of <span className="font-mono">{baseTickets.length}</span> tickets
           </span>
-        )}
-      </div>
+        </div>
+      )}
+
+      {mode === 'unassigned' && (
+        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>
+            Showing{' '}
+            <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+              {filteredTickets.length}
+            </span>{' '}
+            of <span className="font-mono">{baseTickets.length}</span> unassigned tickets
+          </span>
+        </div>
+      )}
 
       {/* Table */}
       <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
@@ -417,7 +489,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="inline-flex items-center justify-end gap-1.5">
-                          {mode === 'assigned' &&
+                          {(mode === 'assigned' || mode === 'all') &&
                             ticket.assignedAgentId === currentUser.id &&
                             ticket.status === 'Assigned' && (
                               <button
@@ -428,7 +500,7 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                                 Accept
                               </button>
                             )}
-                          {mode === 'assigned' &&
+                          {(mode === 'assigned' || mode === 'all') &&
                             ticket.assignedAgentId === currentUser.id &&
                             ticket.status === 'Accepted' && (
                               <button
@@ -437,6 +509,30 @@ export const TicketListView: React.FC<TicketListViewProps> = ({
                                 className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white transition-colors"
                               >
                                 Start Work
+                              </button>
+                            )}
+                          {((mode === 'my' &&
+                            isTicketActive(ticket.status) &&
+                            ticket.reporterId === currentUser.id &&
+                            ticket.assignedAgentId !== currentUser.id) ||
+                            ((ticket.status === 'In Progress' || ticket.status === 'Escalated') &&
+                              (ticket.assignedAgentId === currentUser.id || canReassign))) && (
+                              <button
+                                type="button"
+                                onClick={() => onQuickResolve(ticket)}
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                              >
+                                Resolve
+                              </button>
+                            )}
+                          {ticket.status === 'Resolved' &&
+                            (ticket.reporterId === currentUser.id || canReassign) && (
+                              <button
+                                type="button"
+                                onClick={() => closeTicket(ticket.id)}
+                                className="px-2.5 py-1 text-xs font-semibold rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+                              >
+                                Close
                               </button>
                             )}
                           {mode === 'unassigned' && currentUser.isAgent && (

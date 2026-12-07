@@ -94,9 +94,11 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
   const canClaim = active && ticket.assignedAgentId === null && currentUser.isAgent;
   const canAccept = isAssignedToMe && ticket.status === 'Assigned';
   const canStartWork =
-    isAssignedToMe && (ticket.status === 'Accepted' || ticket.status === 'Assigned');
+    isAssignedToMe && ticket.status === 'Accepted';
   const canResolve =
-    active && (isAssignedToMe || isLeadership) && ticket.status !== 'Open';
+    ((ticket.status === 'In Progress' || ticket.status === 'Escalated') &&
+      (isAssignedToMe || isLeadership)) ||
+    (isReporter && active && !isAssignedToMe);
   const canClose =
     ticket.status === 'Resolved' && (isLeadership || isReporter);
   const canEscalate =
@@ -634,6 +636,46 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
               Available Role Actions
             </h2>
             <div className="space-y-2">
+              {canAccept && (
+                <button
+                  type="button"
+                  onClick={() => acceptTicket(ticket.id)}
+                  className="w-full h-9 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors"
+                >
+                  <UserCheck className="w-3.5 h-3.5" />
+                  Accept Assignment
+                </button>
+              )}
+              {canStartWork && (
+                <button
+                  type="button"
+                  onClick={() => startWorkingTicket(ticket.id)}
+                  className="w-full h-9 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors"
+                >
+                  <Play className="w-3.5 h-3.5" />
+                  Start Working
+                </button>
+              )}
+              {canResolve && (
+                <button
+                  type="button"
+                  onClick={() => onOpenWorkflowModal('resolve', ticket)}
+                  className="w-full h-9 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Mark as Resolved
+                </button>
+              )}
+              {canClose && (
+                <button
+                  type="button"
+                  onClick={() => closeTicket(ticket.id)}
+                  className="w-full h-9 px-3 rounded-md bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-xs font-semibold text-white dark:text-slate-900 flex items-center gap-2 transition-colors"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Close Ticket
+                </button>
+              )}
               {canReassign && (
                 <button
                   type="button"
@@ -674,12 +716,27 @@ export const TicketDetailView: React.FC<TicketDetailViewProps> = ({
                   Cancel Ticket
                 </button>
               )}
-              {!canReassign && !canEscalate && !canReject && !canCancel && (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  No additional workflow transitions available for your active demo role on this
-                  ticket status.
-                </p>
-              )}
+              {isAssignedToMe &&
+                (ticket.status === 'Assigned' || ticket.status === 'Accepted') && (
+                  <p className="pt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {ticket.status === 'Assigned'
+                      ? 'Accept assignment and start working to unlock Mark as Resolved.'
+                      : 'Click Start Working to move this ticket to In Progress and unlock Mark as Resolved.'}
+                  </p>
+                )}
+              {!canAccept &&
+                !canStartWork &&
+                !canResolve &&
+                !canClose &&
+                !canReassign &&
+                !canEscalate &&
+                !canReject &&
+                !canCancel && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    No additional workflow transitions available for your active demo role on this
+                    ticket status.
+                  </p>
+                )}
             </div>
           </section>
 

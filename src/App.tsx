@@ -87,6 +87,7 @@ const MeridianDeskShell: React.FC = () => {
             mode="all"
             onOpenCreateTicket={handleOpenCreateTicket}
             onQuickReassign={(t) => handleOpenWorkflowModal('reassign', t)}
+            onQuickResolve={(t) => handleOpenWorkflowModal('resolve', t)}
           />
         );
       case 'my-tickets':
@@ -95,6 +96,7 @@ const MeridianDeskShell: React.FC = () => {
             mode="my"
             onOpenCreateTicket={handleOpenCreateTicket}
             onQuickReassign={(t) => handleOpenWorkflowModal('reassign', t)}
+            onQuickResolve={(t) => handleOpenWorkflowModal('resolve', t)}
           />
         );
       case 'assigned-tickets':
@@ -103,6 +105,7 @@ const MeridianDeskShell: React.FC = () => {
             mode="assigned"
             onOpenCreateTicket={handleOpenCreateTicket}
             onQuickReassign={(t) => handleOpenWorkflowModal('reassign', t)}
+            onQuickResolve={(t) => handleOpenWorkflowModal('resolve', t)}
           />
         );
       case 'unassigned-queue':
@@ -111,6 +114,7 @@ const MeridianDeskShell: React.FC = () => {
             mode="unassigned"
             onOpenCreateTicket={handleOpenCreateTicket}
             onQuickReassign={(t) => handleOpenWorkflowModal('reassign', t)}
+            onQuickResolve={(t) => handleOpenWorkflowModal('resolve', t)}
           />
         );
       case 'team-workload':

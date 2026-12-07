@@ -22,6 +22,7 @@ import {
   MANAGER_REJECTION_ESCALATION_THRESHOLD,
   TEAM_LEAD_REJECTION_FLAG_THRESHOLD,
 } from '../utils/ticketingHelpers';
+import { fastApiClient, isFastApiConfigured } from '../services/apiClient';
 
 const STORAGE_KEY = 'meridian_desk_prototype_state_v1';
 
@@ -130,6 +131,30 @@ export const TicketingProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       root.classList.remove('dark');
     }
   }, [state.theme]);
+
+  // Hydrate from Python FastAPI backend when VITE_API_BASE_URL is configured
+  useEffect(() => {
+    if (!isFastApiConfigured()) return;
+    let cancelled = false;
+    fastApiClient
+      .bootstrap()
+      .then((data) => {
+        if (cancelled) return;
+        setState((prev) => ({
+          ...prev,
+          employees: data.employees,
+          departments: data.departments,
+          tickets: data.tickets,
+          auditLogs: data.auditLogs,
+        }));
+      })
+      .catch(() => {
+        // Keep local prototype state if FastAPI server is unreachable
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const currentUser = useMemo(() => {
     const roleMeta =
